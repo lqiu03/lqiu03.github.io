@@ -4,13 +4,13 @@
 const PROFILE = {
   name: 'Lucas Qiu',
   nameAlt: 'Qiu Lucas',
-  employer: 'United Imaging Research',
+  employer: 'TraceRoot (YC S25)',
   role: 'Researcher',
-  location: 'Houston, TX',
+  location: 'San Francisco, CA',
   email: 'lqiu03@ucla.edu',
   blurb: [
-    "I'm a researcher working on kinetic modeling for Positron Emission Tomography (PET).",
-    "I also work on medical agent harnesses, observability, and alignment.",
+    "I'm building self-improving agents at TraceRoot.",
+    "I'm interested in mechanistic interpretability and building safe machines.",
   ],
   excited: "I'm excited about AI-native physical intelligence.",
   cta:     "Get in touch with me if you love building.",
@@ -18,8 +18,7 @@ const PROFILE = {
     { label: 'Email',    href: 'mailto:lqiu03@ucla.edu' },
     { label: 'GitHub',   href: 'https://github.com/lqiu03' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/lucas-qiu/' },
-    { label: 'X',        href: 'https://x.com/lqiu03' },
-    { label: 'Tableau',  href: 'https://public.tableau.com/app/profile/lucas.qiu/vizzes' },
+    { label: 'X',        href: 'https://x.com/lqiu03', follow: true },
   ],
 };
 
@@ -51,25 +50,6 @@ const WRITING = [
   },
 ];
 
-const PUBLICATIONS = [
-  {
-    title: 'Impact of Early Imaging Time-Point Selection on Time-Integrated Activity Estimation using Bi-Exponential Model for Radiopharmaceutical Therapy Dosimetry',
-    authors: ['Wang Yiran','Qiu Lucas','Liu Hui','Sun XiShan','Hu Lingzhi','He Liuchun','Dong Yun','Li Hongdi'],
-    venue: 'Radiation Oncology (ASTRO)',
-    date:  'March 2026',
-    label: null,
-    href:  '#',
-  },
-  {
-    title: 'The Effects of Time Since Fire On Bird Community Composition in Chaparral Ecosystems Across Los Angeles County',
-    authors: ['Qiu Lucas','et al.'],
-    venue: 'arXiv',
-    date:  'October 2025',
-    label: 'Preprint',
-    href:  'https://arxiv.org/abs/2510.03573',
-  },
-];
-
 // Real headshot, framed to fit the slot. Round prop = circle, otherwise rounded square.
 function Headshot({ size = 220, round = true, label = 'headshot' }) {
   const r = round ? size/2 : 6;
@@ -84,10 +64,13 @@ function Headshot({ size = 220, round = true, label = 'headshot' }) {
   );
 }
 
+// Recent orgs with a PR or issue from @lqiu03, newest first.
 const OSS = [
-  { org: 'traceroot-ai', label: 'traceroot' },
-  { org: 'anthropics',   label: 'anthropic' },
-  { org: 'perplexityai', label: 'perplexity' },
+  { org: 'traceroot-ai',    label: 'traceroot' },
+  { org: 'ParadevAI',       label: 'paradev' },
+  { org: 'anthropics',      label: 'anthropic' },
+  { org: 'nottelabs',       label: 'notte' },
+  { org: 'perplexityai',    label: 'perplexity' },
 ];
 
-Object.assign(window, { PROFILE, WRITING, PUBLICATIONS, OSS, Headshot });
+Object.assign(window, { PROFILE, WRITING, OSS, Headshot });

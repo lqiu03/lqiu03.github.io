@@ -349,7 +349,7 @@ function ReadingShelf({ inline = false }) {
 
   return (
     <ReadingFrame
-      n="03"
+      n="02"
       title="Reading"
       hint="Readings is one of my biggest identities, and I read ~80 books a year. Always looking for new book recs!"
       inline={inline}>
@@ -554,7 +554,7 @@ function ReadingShuffle({ books = BOOKS }) {
 
   return (
     <ReadingFrame
-      n="03"
+      n="02"
       title="Reading"
       hint="A pull from my reading log. Hit shuffle for another.">
       <div style={{
@@ -645,7 +645,7 @@ function ReadingLog({ books = BOOKS }) {
 
   return (
     <ReadingFrame
-      n="03"
+      n="02"
       title="Reading"
       hint={`A log of what I've been reading. ${books.length} books total — ${noted.length} with a note from me. Newest first; commented books shown by default.`}>
       <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>

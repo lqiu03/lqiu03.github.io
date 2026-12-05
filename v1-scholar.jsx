@@ -11,7 +11,6 @@ function V1Scholar() {
         <div style={styles.navMark}>LQ</div>
         <nav style={styles.navLinks}>
           <a href="#writing">Writing</a>
-          <a href="#publications">Publications</a>
           <a href="#reading">Reading</a>
           <a href={`mailto:${PROFILE.email}`}>Contact</a>
         </nav>
@@ -34,9 +33,10 @@ function V1Scholar() {
 
           <div style={styles.blurb}>
             <p style={styles.lede}>
-              I'm a researcher working on <em>kinetic modeling</em> for
-              Positron Emission Tomography (PET). I also work on
-              medical agent harnesses, observability, and alignment.
+              I'm building <em>self-improving agents</em> at TraceRoot.
+              I'm interested in <a href="https://transformer-circuits.pub/2021/framework/index.html"
+              target="_blank" rel="noreferrer"><em>mechanistic interpretability</em></a> and
+              building safe machines.
             </p>
             <p style={styles.lede}>
               I'm excited about the prospect of <span style={styles.accent}>AI-native physical intelligence</span>.
@@ -47,7 +47,17 @@ function V1Scholar() {
           </div>
 
           <ul style={styles.linksRow}>
-            {PROFILE.links.map(l => (
+            {PROFILE.links.map(l => l.follow ? (
+              <li key={l.label}>
+                <a className="x-follow" href={l.href} target="_blank" rel="noreferrer">
+                  <span className="x-wave" aria-hidden="true">👋</span>
+                  follow me on
+                  <svg className="x-logo" viewBox="0 0 24 24" aria-label="X" role="img">
+                    <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </a>
+              </li>
+            ) : (
               <li key={l.label}><a href={l.href}>{l.label}<span style={styles.arrow}>↗</span></a></li>
             ))}
           </ul>
@@ -73,7 +83,6 @@ function V1Scholar() {
                   <span style={styles.orgLabel}>@{o.org}</span>
                 </span>
               ))}
-              <span style={styles.orgMore}>+ more</span>
             </div>
 
             <div style={styles.ghChartWrap}>
@@ -107,34 +116,6 @@ function V1Scholar() {
                     <figcaption style={styles.writingFigureCaption}>{w.figure.caption}</figcaption>
                   </figure>
                 )}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* Publications */}
-        <section id="publications" style={styles.section}>
-          <SectionHead n="02" label="Publications" />
-          <ol style={styles.pubList}>
-            {PUBLICATIONS.map((p, i) => (
-              <li key={i} style={styles.pubItem}>
-                {p.label && <div style={styles.pubLabel}>{p.label}</div>}
-                {p.href && p.href !== '#'
-                  ? <h3 style={styles.pubTitle}><a href={p.href} target="_blank" rel="noreferrer" style={styles.pubTitleLink}>{p.title}<span style={styles.pubArrow}>↗</span></a></h3>
-                  : <h3 style={styles.pubTitle}>{p.title}</h3>}
-                <p style={styles.pubAuthors}>
-                  {p.authors.map((a, idx) => (
-                    <React.Fragment key={a}>
-                      {a === 'Qiu Lucas'
-                        ? <strong style={styles.pubMe}>{a}</strong>
-                        : <span>{a}</span>}
-                      {idx < p.authors.length - 1 ? ', ' : ''}
-                    </React.Fragment>
-                  ))}
-                </p>
-                <p style={styles.pubVenue}>
-                  <em>{p.venue}</em> · {p.date}
-                </p>
               </li>
             ))}
           </ol>
@@ -177,6 +158,35 @@ const scholarCSS = `
 .v1 a { color: inherit; text-decoration: none; border-bottom: 1px solid ${RULE}; transition: border-color .15s, color .15s; }
 .v1 a:hover { color: ${ACCENT}; border-bottom-color: ${ACCENT}; }
 .v1 *::selection { background: ${ACCENT}; color: ${PAPER}; }
+
+/* "follow me on X" pill: the one loud link in the row */
+.v1 a.x-follow {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 15px 7px 11px; border: none; border-radius: 999px;
+  background: ${ACCENT}; color: ${PAPER}; font-weight: 500;
+  box-shadow: 0 1px 0 rgba(29,26,20,.10);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.v1 a.x-follow:hover {
+  color: ${PAPER};
+  transform: translateY(-2px) rotate(-1.5deg);
+  box-shadow: 0 8px 16px -8px ${ACCENT};
+}
+.v1 .x-logo { width: 13px; height: 13px; display: block; }
+.v1 .x-wave { display: inline-block; transform-origin: 70% 75%; animation: x-wave 4.5s ease-in-out 1.2s infinite; }
+.v1 a.x-follow:hover .x-wave { animation: x-wave-fast .7s ease-in-out infinite; }
+@keyframes x-wave {
+  0%, 78%, 100% { transform: rotate(0); }
+  82% { transform: rotate(18deg); }  86% { transform: rotate(-8deg); }
+  90% { transform: rotate(16deg); }  94% { transform: rotate(-4deg); }
+}
+@keyframes x-wave-fast {
+  0%, 100% { transform: rotate(0); } 25% { transform: rotate(18deg); } 75% { transform: rotate(-10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v1 .x-wave, .v1 a.x-follow:hover .x-wave { animation: none; }
+  .v1 a.x-follow:hover { transform: none; }
+}
 `;
 
 const scholarStyles = {
@@ -237,7 +247,8 @@ const scholarStyles = {
   },
 
   linksRow: {
-    display: 'flex', gap: 24, listStyle: 'none', padding: 0, margin: 0,
+    display: 'flex', gap: 24, rowGap: 14, flexWrap: 'wrap', alignItems: 'center',
+    listStyle: 'none', padding: 0, margin: 0,
     fontFamily: "'IBM Plex Sans', sans-serif", fontSize: 14, color: INK_2,
   },
   arrow: { marginLeft: 4, fontSize: 11, color: INK_3 },

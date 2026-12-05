@@ -23,7 +23,7 @@ python3 -m http.server 8000
 - `v1-scholar-wow.jsx` — motion layer
 - `books.jsx` — reading bookshelf
 - `books-data.js` — reading-list data
-- `shared.jsx` — profile, writing, publications, and the headshot component
+- `shared.jsx` — profile, writing, and the headshot component
 - `headshot.jpg` — portrait
 
 ## Deploy to GitHub Pages
