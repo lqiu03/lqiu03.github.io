@@ -31,9 +31,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-sans-serif
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .cwrap{max-width:1240px;margin:0 auto}
 .chead{padding-block:44px 22px}
-.cover h1{font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;max-width:18ch}
-.lede{margin:0;max-width:62ch;color:var(--cm);font-size:17px;line-height:1.55}
-.stage{position:relative;height:clamp(440px,66vh,720px);border-top:1px solid var(--cl);border-bottom:1px solid var(--cl);background-image:linear-gradient(var(--cl) 1px,transparent 1px),linear-gradient(90deg,var(--cl) 1px,transparent 1px);background-size:36px 36px}
+.cover h1{font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0;max-width:18ch}
+.cover h1 a{color:inherit;text-decoration:underline;text-decoration-color:var(--cm);text-decoration-thickness:.06em;text-underline-offset:.12em}
+.cover h1 a:hover,.cover h1 a:focus-visible{text-decoration-color:var(--pos)}
+.stage{position:relative;height:clamp(500px,76vh,820px);border-top:1px solid var(--cl);border-bottom:1px solid var(--cl);background-image:linear-gradient(var(--cl) 1px,transparent 1px),linear-gradient(90deg,var(--cl) 1px,transparent 1px);background-size:36px 36px}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lab{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.2;padding-bottom:24px;transition:opacity .3s;text-shadow:0 0 4px var(--cb),0 0 4px var(--cb),0 0 8px var(--cb)}
@@ -107,8 +108,7 @@ footer{color:var(--muted);font-size:14px;margin-top:2.4em}
 
 <section class="cover">
   <div class="gut"><div class="cwrap chead">
-    <h1>Reverse engineering a looped transformer: Inkling 2 mini</h1>
-    <p class="lede">Each token makes 48 layer visits: a six-layer prelude, the same twelve layers three times, then a six-layer coda. Each ring is one visit, in execution order. Its specks show the mean write to residual coordinate 2027: more specks for a bigger write, colour for the sign.</p>
+    <h1>Reverse engineering a looped transformer: <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling 2 mini</a></h1>
   </div></div>
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Rotating coil of Inkling 2 Mini's 48 layer visits; specks show mean writes to coordinate 2027"></canvas>
@@ -133,16 +133,18 @@ footer{color:var(--muted);font-size:14px;margin-top:2.4em}
   <p>The activation results reproduce closely. Layer 18 writes to coordinate 2027 are positive in loops 1 and 2 (+100.2, +76.4) and negative in loop 3 (−72.0), and previous-loop Block 3 outweighs Block 2 for all four query readers, within three percentage points of the published panels. The weight result does not reproduce: at the fixed threshold |cos| ≥ 0.30 we find 988 writer–reader pairs, not 3,490, and two published reader destinations differ. The weight test uses no text, so sampling cannot explain the gap; in the public weights the cosine tail is compressed, which points to checkpoint or precision differences. We call the result a partial qualitative reproduction.</p>
 
   <h2>1. Introduction</h2>
-  <p>A looped transformer reuses a stretch of its layers several times, so the same weights must do different work on each pass. Most transformers read and write one residual stream, and every layer runs once. Looping raises a concrete interpretability question: how does a reused layer know which pass it is on, and what does each pass read from the last?</p>
+  <p>A looped transformer runs some of its layers more than once. The idea goes back to <a href="https://arxiv.org/abs/1807.03819">Universal Transformers</a> (Dehghani et al, 2019), which apply one shared block to every position over and over; run for a fixed number of steps, that is a deep transformer with its weights tied across layers. Looping separates depth from parameter count. <a href="https://arxiv.org/abs/2301.13196">Giannou et al (2023)</a> show that a fixed 13-layer transformer placed in a loop can emulate a small instruction-set computer, and <a href="https://arxiv.org/abs/2502.17416">Saunshi et al (2025)</a> find that on synthetic reasoning tasks such as addition and p-hop induction, a k-layer model looped L times nearly matches a kL-layer model with L times the parameters.</p>
+  <p>Recent looped language models share the shape Inkling 2 Mini uses. <a href="https://arxiv.org/abs/2502.05171">Geiping et al (2025)</a> build Huginn-3.5B from a prelude, a recurrent block run for a randomly sampled number of iterations during training, and a coda, so the model can spend more compute at test time by iterating in latent space instead of writing a longer chain of thought. Whether that extra depth does readable step-by-step work is still open: <a href="https://arxiv.org/abs/2507.02199">Lu et al (2025)</a> probe Huginn and find limited evidence of an interpretable latent chain of thought.</p>
+  <p>Looping also raises a concrete interpretability question. In an ordinary transformer every layer runs once and writes to one residual stream; in a looped one the same weights must do different work on each pass. How does a reused layer know which pass it is on, and what does each pass read from the last?</p>
   <figure><div class="img"><img src="gf/architecture.jpg" alt="Diagram of Inkling 2 Mini: embedding, Block 1, three loops of Blocks 2 and 3 joined by cross-loop attention, then Block 4" loading="lazy"></div>
     <figcaption>Diagram courtesy of Lee et al (2026): <a href="https://www.goodfire.com/research/interpreting-inkling-2-mini">Interpreting Inkling 2 Mini</a>, Figure 3.</figcaption></figure>
   <p>Lee et al give one answer. They report a sparse set of strongly aligned writer and reader vectors in the weights, concentrated at block ends; an outlier residual coordinate, 2027, whose layer-18 writes change sign on the final pass; and queries in later passes that draw most heavily on the previous pass’s third block.</p>
-  <p>Those claims were made on early-access weights, and reverse-engineering claims are only as useful as they are reproducible. It raised our research question: if we rebuild each measurement from the public checkpoint and the open-source implementation, keeping every published threshold and metric fixed, which of the claims transfer to the model anyone can download?</p>
+  <p>Those claims were made on early-access weights, and reverse-engineering claims are only as useful as they are reproducible. That gives our research question: if we rebuild each measurement from the public checkpoint and the open-source implementation, keeping every published threshold and metric fixed, which of the claims transfer to the model anyone can download?</p>
 
   <hr>
   <h2>2. Background</h2>
   <p>Inkling 2 Mini has 24 physical layers, a hidden width of 2,304, and mixture-of-experts MLPs with 128 experts per layer. Layers are grouped into blocks of six. A forward pass runs layers 1–6 once (the prelude, Block 1), then layers 7–18 (Blocks 2 and 3) three times, then layers 19–24 once (the coda, Block 4). Layers are numbered from 1 throughout, as in the article; the run’s own charts label them from 0.</p>
-  <p>Inkling does not keep one summed residual stream. Each reader (an attention query, key or value, an MoE input, or the final readout) takes a softmax over the RMS-normalized states of the completed blocks and the current partial block, and reads a weighted mix of them. At the start of each pass the block list resets to the prelude, so a later pass cannot see the previous pass’s blocks directly; they arrive through a separate message path, mixed into each reader’s input by a learned gate. The article makes three claims we test:</p>
+  <p>Inkling does not keep one summed residual stream. Each reader (an attention query, key or value, an MoE input, or the final readout) takes a softmax over the RMS-normalized sums of the token embedding (Block 0), the completed blocks and the current partial block, and reads a weighted mix of them. At the start of each pass the block list resets to the prelude, so a later pass cannot see the previous pass’s blocks directly; they arrive through a separate message path, mixed into each reader’s input by a learned gate. The article makes three claims we test:</p>
   <ol>
     <li><b>Weight alignment.</b> At |cos| &gt; 0.30 there are 3,490 aligned writer–reader pairs, concentrated at block ends. Depth writers at layer 6 mostly target Block 4, and cross-loop pairs single out layer 13.</li>
     <li><b>Coordinate 2027.</b> An outlier dimension whose layer-18 writes are positive in loops 1 and 2 and negative in loop 3.</li>
@@ -179,19 +181,22 @@ Mem:   52Gi total   48Gi free</pre>
   <p class="tcap">Output excerpts from the Colab run: the runtime probe, and the activation capture log (trimmed, numbers rounded; the full capture took 9,222.9 s).</p>
 
   <h3>3.1 Mathematical Theory of Lee et al, 2026</h3>
-  <p>A writer is one column of an MoE down projection: the direction one expert neuron adds to the residual state. A reader is a learned query vector that decides what a reader pulls in. For writer <i>w</i> and reader <i>r</i> we compute the cosine over every pair, with no filtering by layer order or reachability:</p>
+  <p>A writer is one column of an MoE down projection: the direction one expert neuron adds to its block’s running sum. A reader is a learned query vector: a depth-wise query <i>q</i>, which scores the block sums a sublayer can see, or a cross-loop query <i>u</i><sub><i>s</i></sub>, which scores the previous pass’s blocks. For writer <i>w</i> and reader <i>r</i> we compute the cosine over every pair, with no filtering by layer order or reachability:</p>
   <div class="eq" data-tex="\cos(w,r)=\frac{\langle w,\,r\rangle}{\lVert w\rVert\,\lVert r\rVert},\qquad w=W_2^{(\ell,e)}[:,j]\in\mathbb{R}^{2304}"></div>
-  <p>There are 24 × 128 × 1,152 = 3,538,944 writers and 104 readers (56 depth readers: 31 attention queries, 24 MoE inputs and the final readout; 48 cross-loop readers: 12 looped layers × Q, K, V and MoE). We count the pairs with |cos| ≥ 0.30 out of</p>
+  <p>There are 24 × 128 × 1,152 = 3,538,944 writers and 104 readers (56 depth readers: 31 attention queries, 24 MoE inputs and the final readout; 48 cross-loop readers: 12 looped layers × Q, K, V and MoE). Lee et al keep the top 0.001% of pairs, which in their weights begins at |cos| = 0.30. We fix the threshold at |cos| ≥ 0.30 and count the pairs that pass it, out of</p>
   <div class="eq" data-tex="3{,}538{,}944 \times 104 = 368{,}050{,}176"></div>
-  <p>Because each reader mixes block states, every write can be traced into a reader’s input exactly. A reader with query <i>q</i> weights block state <i>h<sub>b</sub></i> by a softmax over normalized blocks, and reads their weighted sum:</p>
+  <p>Because each reader mixes block sums, every write can be traced into a reader’s input exactly. There is no single residual stream: each block keeps a running sum <i>h<sub>b</sub></i> of its own layers’ outputs, starting from zero, and the RMS-normalized token embedding counts as Block 0. A reader with query <i>q</i> weights the sums it can see by a softmax over their RMS-normalized forms:</p>
   <div class="eq" data-tex="\alpha_b=\operatorname{softmax}_b\!\left(\frac{\langle q,\ h_b/\operatorname{rms}(h_b)\rangle}{\sqrt{d}}\right),\qquad x=\sum_b \frac{\alpha_b}{\operatorname{rms}(h_b)}\,h_b"></div>
-  <p>Each block state is a sum of writes, so a single write Δ<sub><i>w</i></sub> in block <i>b</i>(<i>w</i>) contributes</p>
+  <p>The sublayer receives RMSNorm(<i>x</i>), but the attribution works on <i>x</i> itself. Each block sum is a sum of writes, so a single write Δ<sub><i>w</i></sub> in block <i>b</i>(<i>w</i>) contributes</p>
   <div class="eq" data-tex="c_w=\frac{\alpha_{b(w)}}{\operatorname{rms}\bigl(h_{b(w)}\bigr)}\,\Delta_w"></div>
-  <p>In loops 2 and 3, the gate mixes in the previous pass’s message <i>m</i>, built the same way from that pass’s blocks, with learned forget and message projections <i>f</i> and <i>g</i>:</p>
-  <div class="eq" data-tex="x'=\bigl(1-\tanh f\bigr)\odot x+\tanh g\odot m"></div>
+  <p>In loops 2 and 3, each looped layer also builds a message <i>m</i> from the previous pass’s Blocks 2 and 3 only, with its own cross-loop query <i>u</i><sub><i>s</i></sub> for <i>s</i> ∈ {Q, K, V, MoE}:</p>
+  <div class="eq" data-tex="m=\sum_{j\in\{2,3\}}\beta_j\,\frac{h_j^{[t-1]}}{\operatorname{rms}\bigl(h_j^{[t-1]}\bigr)},\qquad \beta_j=\operatorname{softmax}_j\!\left(\frac{\bigl\langle u_s,\ h_j^{[t-1]}/\operatorname{rms}(h_j^{[t-1]})\bigr\rangle}{\sqrt{d}}\right)"></div>
+  <p>A learned gate mixes the message into the input. It reads both through a 64-dimensional bottleneck and produces a keep factor κ ∈ (0, 2), which can damp or amplify the current input, and a gain γ ∈ (−1, 1), which can add or subtract the message:</p>
+  <div class="eq" data-tex="z=P\begin{bmatrix}\operatorname{RMSNorm}(x)\\ \operatorname{RMSNorm}(m)\end{bmatrix},\qquad \kappa=1-\tanh(Fz),\quad \gamma=\tanh(Gz),\qquad x'=\kappa\odot x+\gamma\odot m"></div>
+  <p>With κ and γ held at their values in the forward pass, a current-pass write contributes <i>c′<sub>w</sub></i> = κ ⊙ <i>c<sub>w</sub></i> and a previous-pass write contributes <i>c′<sub>w</sub></i> = γ ⊙ β<sub><i>b</i>(<i>w</i>)</sub> Δ<sub><i>w</i></sub> / rms(<i>h</i><sub><i>b</i>(<i>w</i>)</sub><sup>[<i>t</i>−1]</sup>), and these contributions sum to <i>x′</i>. Where there is no gate (loop 1, the prelude and the coda), <i>c′<sub>w</sub></i> = <i>c<sub>w</sub></i> and <i>x′</i> = <i>x</i>.</p>
   <p>The share of a reader’s input owed to write <i>w</i> is the signed projection onto the actual input. Shares can be negative; they include normalization, routing and gating, so they are not raw attention probabilities. We average them over all 13,233 positions.</p>
-  <div class="eq" data-tex="s_w=\frac{\langle c_w,\,x'\rangle}{\langle x',\,x'\rangle}"></div>
-  <p>For coordinate 2027, we record for each layer visit ℓ and component <i>k</i> (attention or MoE) the raw write after the post-component convolution, which is the tensor actually added to the block state, and average over positions:</p>
+  <div class="eq" data-tex="s_w=\frac{\langle c'_w,\,x'\rangle}{\langle x',\,x'\rangle}"></div>
+  <p>For coordinate 2027, Lee et al report RMS-normalized values. A normalized vector has squared norm <i>d</i> = 2,304, so a uniform spread would give each coordinate about 0.043% of it, while coordinate 2027’s mean of +32.4 carries 32.4² / 2,304 ≈ 46%. We instead record raw writes. For each layer visit ℓ and component <i>k</i> (attention or MoE), we take the output after the post-component convolution in the open-source implementation, which is the tensor actually added to the block sum, and average over positions. The article does not describe this convolution, so the tap point is our choice:</p>
   <div class="eq" data-tex="\bar\Delta_{\ell,k}=\frac{1}{T}\sum_{t=1}^{T}\Delta_{\ell,k}(t)_{2027},\qquad T=13{,}233"></div>
 
   <h3>3.2 Reproducing Lee et al</h3>
@@ -217,7 +222,7 @@ Mem:   52Gi total   48Gi free</pre>
   <h2>4. Extended Method</h2>
   <p>We added no new experiment. Instead, every number was checked against the model’s own forward pass and against an independent aggregation before we compared it with the article, so that a disagreement could be blamed on the model rather than on our pipeline.</p>
   <h3>4.1 Mathematical Proof</h3>
-  <p>The attribution is exact rather than approximate. The reader’s pre-gate input is a sum of per-write contributions, and the gated input is linear in <i>x</i> and <i>m</i>, so <i>x′</i> = Σ<sub><i>w</i></sub> <i>c′</i><sub><i>w</i></sub>, where <i>c′</i><sub><i>w</i></sub> applies the gate factor to each contribution. Projecting both sides onto <i>x′</i>:</p>
+  <p>The attribution is exact rather than approximate. The reader’s pre-gate input is a sum of per-write contributions, and with κ and γ held at their realised values the gated input is linear in <i>x</i> and <i>m</i>, so <i>x′</i> = Σ<sub><i>w</i></sub> <i>c′</i><sub><i>w</i></sub>, where <i>c′</i><sub><i>w</i></sub> applies the gate factor to each contribution. Projecting both sides onto <i>x′</i>:</p>
   <div class="eq" data-tex="\sum_w s_w=\frac{\bigl\langle \sum_w c'_w,\ x'\bigr\rangle}{\langle x',x'\rangle}=\frac{\langle x',x'\rangle}{\langle x',x'\rangle}=1"></div>
   <p>Any measured deviation from 1 is therefore a bug or roundoff, never a modelling choice, which makes the sum a strict test of the capture code.</p>
   <h3>4.2 Control</h3>
@@ -320,6 +325,11 @@ Mem:   52Gi total   48Gi free</pre>
   <h2>7. References</h2>
   <ul>
     <li>Lee, A., Krishnamurthy, K., Merullo, J., Balsam, D., and Lubana, E. S. (2026). <a href="https://www.goodfire.com/research/interpreting-inkling-2-mini">Interpreting Inkling 2 Mini</a>. Goodfire.</li>
+    <li>Dehghani, M., Gouws, S., Vinyals, O., Uszkoreit, J., and Kaiser, Ł. (2019). <a href="https://arxiv.org/abs/1807.03819">Universal Transformers</a>. ICLR 2019.</li>
+    <li>Giannou, A., Rajput, S., Sohn, J., Lee, K., Lee, J. D., and Papailiopoulos, D. (2023). <a href="https://arxiv.org/abs/2301.13196">Looped Transformers as Programmable Computers</a>. ICML 2023.</li>
+    <li>Saunshi, N., Dikkala, N., Li, Z., Kumar, S., and Reddi, S. J. (2025). <a href="https://arxiv.org/abs/2502.17416">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a>. ICLR 2025.</li>
+    <li>Geiping, J., McLeish, S., Jain, N., Kirchenbauer, J., Singh, S., Bartoldson, B. R., Kailkhura, B., Bhatele, A., and Goldstein, T. (2025). <a href="https://arxiv.org/abs/2502.05171">Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach</a>. NeurIPS 2025.</li>
+    <li>Lu, W., Yang, Y., Lee, K., Li, Y., and Liu, E. (2025). <a href="https://arxiv.org/abs/2507.02199">Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer</a>. arXiv:2507.02199.</li>
     <li>Thinking Machines. <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling-2-Mini</a>, revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9. Hugging Face.</li>
     <li>Hugging Face Transformers. <a href="https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py">modeling_inkling2_loop.py</a>, pinned to commit fbdb715c.</li>
     <li>Penedo, G., et al. (2024). The FineWeb Datasets. arXiv:2406.17557.</li>
@@ -355,7 +365,7 @@ const centre=(v,s)=>add(mul(A,v.a),mul(U,RC*Math.cos(v.th+s)),mul(Vv,RC*Math.sin
 const local=(c,rad,ang)=>add(c,mul(U,rad*Math.cos(ang)),mul(Vv,rad*Math.sin(ang)));
 const portrait=()=>W<H*1.05;
 const baseYaw=()=>portrait()?-.31:-.62;
-function proj(p,sc=S,cx=W/2,cy=H*(portrait()?.42:.54)){
+function proj(p,sc=S,cx=W*(portrait()?.5:.46),cy=H*(portrait()?.42:.57)){
   const x=p[0]-cam.tx,y=p[1]-cam.ty,z=p[2]-cam.tz,c1=Math.cos(cam.yaw),s1=Math.sin(cam.yaw),c2=Math.cos(cam.pitch),s2=Math.sin(cam.pitch);
   const x1=x*c1-z*s1,z1=x*s1+z*c1,y2=y*c2-z1*s2,z2=y*s2+z1*c2,f=DCAM/(DCAM+z2);
   return [cx+x1*f*sc*cam.zoom,cy-y2*f*sc*cam.zoom,z2,f];}
@@ -366,7 +376,7 @@ function resize(){
   const keep={...cam};Object.assign(cam,{yaw:baseYaw(),pitch:.32,zoom:1,tx:0,ty:0,tz:0});
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const e=RC+1;
   for(const a of [V[0].a,V[N-1].a])for(const su of [-e,e])for(const sv of [-e,e]){const p=proj(add(mul(A,a),mul(U,su),mul(Vv,sv)),1,0,0);x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
-  S=Math.min(W*(pt?.62:.9)/(x1-x0),H*(pt?.66:.66)/(y1-y0));Object.assign(cam,keep);
+  S=Math.min(W*(pt?.62:.96)/(x1-x0),H*(pt?.66:1.04)/(y1-y0));Object.assign(cam,keep);
   if(!moved){goal.yaw=baseYaw();}}
 const LAB=SEG.map(s=>{const el=document.createElement('div');const loop=s.n.startsWith('Loop');el.className='lab'+(loop?' loop':'');
   const b=document.createElement('b');b.textContent=s.n;const sm=document.createElement('small');sm.textContent=s.sub;el.append(b,sm);labs.append(el);
@@ -424,6 +434,5 @@ new ResizeObserver(resize).observe(stage);
 resize();requestAnimationFrame(frame);
 }
 </script>
-
 </body>
 </html>
