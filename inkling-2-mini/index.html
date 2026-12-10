@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reverse engineering a looped transformer: Inkling 2 mini</title>
+<meta name="description" content="A reproduction of Lee et al (2026) on the public Inkling 2 Mini checkpoint: what transfers, what does not, and why the weight-alignment count drops from 3,490 to 988.">
+<meta name="author" content="Lucas Qiu">
+<link rel="canonical" href="https://lqiu03.github.io/inkling-2-mini/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reverse engineering a looped transformer: Inkling 2 mini">
+<meta property="og:description" content="A reproduction of Lee et al (2026) on the public Inkling 2 Mini checkpoint: what transfers, what does not, and why the weight-alignment count drops from 3,490 to 988.">
+<meta property="og:url" content="https://lqiu03.github.io/inkling-2-mini/">
+<meta property="og:image" content="https://lqiu03.github.io/inkling-2-mini/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research writeup with a landing screen, then a Notion-style paper
+   IDEA the cover is an engineering blueprint of the model's execution path; the paper reads like the author's Notion page
+   PICTURE the loop coil: 48 layer visits as a rotating 3D coil on a blueprint grid, specks = real coordinate-2027 writes
+   COLOUR cover: cobalt #0d2f7a, white line, amber positive, cyan negative; paper: Notion white/#37352f, dark #191919
+   TYPE Archivo for the cover; Notion's system sans for the paper
+   LAYOUT cover = title + lede, full-bleed grid stage, legend row; below a 708px reading column; phone stacks and turns the coil upright */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191919);--ink:light-dark(#37352f,#e3e2de);--muted:light-dark(#787774,#9b9a97);--rule:light-dark(#e9e9e7,#2f2f2f);--panel:light-dark(#f7f6f3,#232323);--code:light-dark(#eb5757,#ff8b7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+/* cover */
+.cover{--cb:#0d2f7a;--ci:#eef4ff;--cm:#b3c8f0;--cl:rgba(238,244,255,.16);--pos:#ffc24a;--neg:#8ef6ff;background:var(--cb);color:var(--ci);color-scheme:dark;font-family:Archivo,system-ui,sans-serif;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.cwrap{max-width:1240px;margin:0 auto}
+.chead{padding-block:44px 22px}
+.cover h1{font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;max-width:18ch}
+.lede{margin:0;max-width:62ch;color:var(--cm);font-size:17px;line-height:1.55}
+.stage{position:relative;height:clamp(440px,66vh,720px);border-top:1px solid var(--cl);border-bottom:1px solid var(--cl);background-image:linear-gradient(var(--cl) 1px,transparent 1px),linear-gradient(90deg,var(--cl) 1px,transparent 1px);background-size:36px 36px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.2;padding-bottom:24px;transition:opacity .3s;text-shadow:0 0 4px var(--cb),0 0 4px var(--cb),0 0 8px var(--cb)}
+.lab::after{content:'';position:absolute;left:50%;bottom:2px;height:20px;border-left:1px solid currentColor;opacity:.7}
+.lab b{display:block;font-size:14px;font-weight:600}
+.lab small{display:block;font-size:13px;color:var(--cm)}
+.lab.loop b{font-size:19px;font-weight:800}
+.lab.below{padding-bottom:0;padding-top:24px}
+.lab.below::after{bottom:auto;top:2px}
+.lab.side{padding-bottom:0;padding-left:28px}
+.lab.side::after{left:2px;bottom:auto;top:50%;height:0;width:20px;border-left:0;border-top:1px solid currentColor}
+.ro{position:absolute;left:max(5vw,16px);bottom:14px;background:rgba(8,30,84,.86);border:1px solid var(--cl);border-radius:6px;padding:10px 14px;max-width:min(440px,calc(100% - 32px));font-size:14px;pointer-events:none}
+.ro b{display:block;font-size:16px}
+.cfoot{padding-block:14px 26px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--cm)}
+.cfoot i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cfoot a{margin-left:auto;color:var(--ci);font-weight:600;text-decoration:none;border:1px solid var(--cl);border-radius:6px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
+.cfoot a:hover,.cfoot a:focus-visible{border-color:var(--ci)}
+/* paper */
+.page{max-width:900px;margin:0 auto;padding:48px max(5vw,24px,env(safe-area-inset-right,0px)) 80px max(5vw,24px,env(safe-area-inset-left,0px))}
+.sub{font-size:17px;margin:0 0 4px}
+.by{color:var(--muted);margin:0}
+h2{font-size:1.5em;font-weight:600;line-height:1.3;margin:2em 0 .5em;background:light-dark(#f4f0f7,#3c2e49);border-radius:6px;padding:3px 8px;margin-left:-8px;margin-right:-8px}
+.ctl{font-weight:600;margin:1.2em 0 .3em}
+.foot{color:var(--muted);margin-top:2.4em}
+.bm{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;margin:1.2em 0;min-height:150px}
+.bm:hover,.bm:focus-visible{background:var(--panel)}
+.bm-img{width:38%;flex:none;object-fit:cover;background:#fff}
+.bm-txt{display:flex;flex-direction:column;gap:4px;padding:16px 20px}
+.bm-ico{border-radius:4px}
+.bm-t{font-weight:600;font-size:17px}
+.bm-d{font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bm-u{font-size:13px;color:var(--muted);margin-top:auto;overflow-wrap:anywhere}
+.hf{font-size:17px}.hf-s{color:var(--muted)}.hf a{font-weight:600}
+.out{background:#fff;color:#212121;border-bottom:1px solid #e0e0e0;border-radius:2px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;padding:10px 14px;margin:1em 0;overflow-x:auto;white-space:pre}
+div.out{white-space:normal}
+.out .ln{white-space:pre-wrap;overflow-wrap:anywhere}
+.tq{display:grid;grid-template-columns:auto minmax(80px,260px) auto;gap:8px;align-items:center;font-family:Arial,Helvetica,sans-serif;font-size:13px;margin:4px 0}
+.tq i{height:18px;background:#5cb85c;border-radius:1px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:1.4em 0}
+.cols figure{margin:0}
+@media(max-width:600px){.cols{grid-template-columns:1fr}.bm{flex-direction:column}.bm-img{width:100%;height:160px}.tq{grid-template-columns:1fr}}
+h3{font-size:1.2em;font-weight:600;line-height:1.3;margin:1.6em 0 .3em}
+p{margin:0 0 .85em}
+hr{border:0;border-top:1px solid var(--rule);margin:2.2em 0 0}
+ol,ul{padding-left:1.6em;margin:0 0 .9em}
+li{margin-bottom:.35em}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:2px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;color:var(--code);background:var(--panel);padding:.15em .35em;border-radius:3px;overflow-wrap:anywhere}
+.eq{overflow-x:auto;margin:1em 0 1.1em;padding:12px 0;text-align:center;font-size:1.08em}
+.eq.raw{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted);text-align:left;background:var(--panel);padding:10px 12px;border-radius:4px}
+.scroll{overflow-x:auto;margin:1.2em 0 .4em}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tcap{font-size:14px;color:var(--muted);margin:0 0 1.2em}
+figure{margin:1.6em 0 1.6em}
+figure .img{background:#fff;border-radius:3px;overflow:hidden;border:1px solid var(--rule)}
+figure img{display:block;width:100%;height:auto}
+figure.tall .img{max-width:520px;margin:0 auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+figcaption b{color:var(--ink);font-weight:600}
+.lim p{margin-bottom:1em}
+footer{color:var(--muted);font-size:14px;margin-top:2.4em}
+@media(max-width:820px){.cfoot a{margin-left:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px}.stage{height:clamp(480px,74vh,640px)}}
+@media(prefers-reduced-motion:reduce){.lab{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="gut"><div class="cwrap chead">
+    <h1>Reverse engineering a looped transformer: Inkling 2 mini</h1>
+    <p class="lede">Each token makes 48 layer visits: a six-layer prelude, the same twelve layers three times, then a six-layer coda. Each ring is one visit, in execution order. Its specks show the mean write to residual coordinate 2027: more specks for a bigger write, colour for the sign.</p>
+  </div></div>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="Rotating coil of Inkling 2 Mini's 48 layer visits; specks show mean writes to coordinate 2027"></canvas>
+    <div class="labs" id="labs" aria-hidden="true"></div>
+    <div class="ro" id="ro" aria-live="polite"></div>
+  </div>
+  <div class="gut"><div class="cwrap cfoot">
+    <span><i style="background:var(--pos)"></i>positive write to coordinate 2027</span>
+    <span><i style="background:var(--neg)"></i>negative write</span>
+    <span>threads: tokens (illustrative)</span>
+    <a href="#abstract">Read the writeup ↓</a>
+  </div></div>
+</section>
+
+<main class="page">
+  <p class="sub">A reproduction of Lee et al, 2026.</p>
+  <p class="by"><a href="/">Lucas Qiu</a></p>
+  <p class="by">December 2026</p>
+
+  <h2 id="abstract">Abstract</h2>
+  <p>We ask whether a published account of how a looped transformer routes information holds up on its public weights. Inkling 2 Mini runs a six-layer prelude, then the same twelve layers three times, then a six-layer coda: 48 layer visits over 24 physical layers. Following Lee et al (2026), we measure writer–reader alignment in the weights, token-level input attribution, and writes to the outlier residual coordinate 2027, on the public checkpoint and 400 independently sampled FineWeb documents (13,233 positions) on a single L4 GPU.</p>
+  <p>The activation results reproduce closely. Layer 18 writes to coordinate 2027 are positive in loops 1 and 2 (+100.2, +76.4) and negative in loop 3 (−72.0), and previous-loop Block 3 outweighs Block 2 for all four query readers, within three percentage points of the published panels. The weight result does not reproduce: at the fixed threshold |cos| ≥ 0.30 we find 988 writer–reader pairs, not 3,490, and two published reader destinations differ. The weight test uses no text, so sampling cannot explain the gap; in the public weights the cosine tail is compressed, which points to checkpoint or precision differences. We call the result a partial qualitative reproduction.</p>
+
+  <h2>1. Introduction</h2>
+  <p>A looped transformer reuses a stretch of its layers several times, so the same weights must do different work on each pass. Most transformers read and write one residual stream, and every layer runs once. Looping raises a concrete interpretability question: how does a reused layer know which pass it is on, and what does each pass read from the last?</p>
+  <figure><div class="img"><img src="gf/architecture.jpg" alt="Diagram of Inkling 2 Mini: embedding, Block 1, three loops of Blocks 2 and 3 joined by cross-loop attention, then Block 4" loading="lazy"></div>
+    <figcaption>Diagram courtesy of Lee et al (2026): <a href="https://www.goodfire.com/research/interpreting-inkling-2-mini">Interpreting Inkling 2 Mini</a>, Figure 3.</figcaption></figure>
+  <p>Lee et al give one answer. They report a sparse set of strongly aligned writer and reader vectors in the weights, concentrated at block ends; an outlier residual coordinate, 2027, whose layer-18 writes change sign on the final pass; and queries in later passes that draw most heavily on the previous pass’s third block.</p>
+  <p>Those claims were made on early-access weights, and reverse-engineering claims are only as useful as they are reproducible. It raised our research question: if we rebuild each measurement from the public checkpoint and the open-source implementation, keeping every published threshold and metric fixed, which of the claims transfer to the model anyone can download?</p>
+
+  <hr>
+  <h2>2. Background</h2>
+  <p>Inkling 2 Mini has 24 physical layers, a hidden width of 2,304, and mixture-of-experts MLPs with 128 experts per layer. Layers are grouped into blocks of six. A forward pass runs layers 1–6 once (the prelude, Block 1), then layers 7–18 (Blocks 2 and 3) three times, then layers 19–24 once (the coda, Block 4). Layers are numbered from 1 throughout, as in the article; the run’s own charts label them from 0.</p>
+  <p>Inkling does not keep one summed residual stream. Each reader (an attention query, key or value, an MoE input, or the final readout) takes a softmax over the RMS-normalized states of the completed blocks and the current partial block, and reads a weighted mix of them. At the start of each pass the block list resets to the prelude, so a later pass cannot see the previous pass’s blocks directly; they arrive through a separate message path, mixed into each reader’s input by a learned gate. The article makes three claims we test:</p>
+  <ol>
+    <li><b>Weight alignment.</b> At |cos| &gt; 0.30 there are 3,490 aligned writer–reader pairs, concentrated at block ends. Depth writers at layer 6 mostly target Block 4, and cross-loop pairs single out layer 13.</li>
+    <li><b>Coordinate 2027.</b> An outlier dimension whose layer-18 writes are positive in loops 1 and 2 and negative in loop 3.</li>
+    <li><b>Cross-pass reading.</b> Query readers at layers 7 and 13 in loops 2 and 3 draw more from the previous pass’s Block 3 than from its Block 2.</li>
+  </ol>
+
+  <hr>
+  <h2>3. Method</h2>
+  <p>Our experiments aimed to reproduce first, Lee et al (Goodfire).</p>
+  <a class="bm" href="https://www.goodfire.com/research/interpreting-inkling-2-mini">
+    <img class="bm-img" src="gf/cover.jpg" alt="" loading="lazy">
+    <span class="bm-txt">
+      <img class="bm-ico" src="gf/favicon.png" alt="" width="20" height="20">
+      <span class="bm-t">Interpreting Inkling 2 Mini</span>
+      <span class="bm-d">We studied how this looped model propagates information across blocks and loops. Decomposing the inputs at each layer allows us to easily understand which layers, blocks, and loops communicate with one another.</span>
+      <span class="bm-u">https://www.goodfire.com/research/interpreting-inkling-2-mini</span>
+    </span>
+  </a>
+  <p>In reproduction, we used a Colab NVIDIA L4 GPU (23 GB) with about 52 GiB of host RAM, and loaded the open weights of Inkling 2 Mini at revision fcd43a4, decoded to BF16, with eager attention and CPU offload. Transformers was pinned to commit fbdb715.</p>
+  <p class="hf"><span aria-hidden="true">🤗</span> <span class="hf-s">huggingface</span> <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">thinkingmachines/Inkling-2-Mini · Hugging Face</a></p>
+  <pre class="out">| NVIDIA-SMI 580.82.07     Driver Version: 580.82.07     CUDA Version: 13.0 |
+|   0  NVIDIA L4      Off |   00000000:00:03.0 Off |      0MiB /  23034MiB |
+torch 2.14.1+cu130 | python 3.13.16
+Mem:   52Gi total   48Gi free</pre>
+  <div class="out">
+    <div class="ln">Loading checkpoint …/models--thinkingmachines--Inkling-2-Mini/snapshots/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 max_memory {0: '14GiB', 'cpu': '44GiB'}</div>
+    <div class="tq"><span>Fetching 11 files: 100%</span><i></i><span>11/11 [00:00&lt;00:00, 724.46it/s]</span></div>
+    <div class="tq"><span>Loading weights: 100%</span><i></i><span>1115/1115 [01:29&lt;00:00, 12.44it/s]</span></div>
+    <div class="ln">SMOKE_VALIDATED {"bitwise_equal": true, "baseline_after_max_abs": 0.0, "visits": 48, "writes": 96, "readers": 193}</div>
+    <div class="ln">{"document": 0, "positions": 34, "seconds": 22.31, "max_raw_error": 0.00452}</div>
+    <div class="ln">…</div>
+    <div class="ln">{"document": 399, "positions": 33, "seconds": 22.32, "max_raw_error": 0.00390}</div>
+  </div>
+  <p class="tcap">Output excerpts from the Colab run: the runtime probe, and the activation capture log (trimmed, numbers rounded; the full capture took 9,222.9 s).</p>
+
+  <h3>3.1 Mathematical Theory of Lee et al, 2026</h3>
+  <p>A writer is one column of an MoE down projection: the direction one expert neuron adds to the residual state. A reader is a learned query vector that decides what a reader pulls in. For writer <i>w</i> and reader <i>r</i> we compute the cosine over every pair, with no filtering by layer order or reachability:</p>
+  <div class="eq" data-tex="\cos(w,r)=\frac{\langle w,\,r\rangle}{\lVert w\rVert\,\lVert r\rVert},\qquad w=W_2^{(\ell,e)}[:,j]\in\mathbb{R}^{2304}"></div>
+  <p>There are 24 × 128 × 1,152 = 3,538,944 writers and 104 readers (56 depth readers: 31 attention queries, 24 MoE inputs and the final readout; 48 cross-loop readers: 12 looped layers × Q, K, V and MoE). We count the pairs with |cos| ≥ 0.30 out of</p>
+  <div class="eq" data-tex="3{,}538{,}944 \times 104 = 368{,}050{,}176"></div>
+  <p>Because each reader mixes block states, every write can be traced into a reader’s input exactly. A reader with query <i>q</i> weights block state <i>h<sub>b</sub></i> by a softmax over normalized blocks, and reads their weighted sum:</p>
+  <div class="eq" data-tex="\alpha_b=\operatorname{softmax}_b\!\left(\frac{\langle q,\ h_b/\operatorname{rms}(h_b)\rangle}{\sqrt{d}}\right),\qquad x=\sum_b \frac{\alpha_b}{\operatorname{rms}(h_b)}\,h_b"></div>
+  <p>Each block state is a sum of writes, so a single write Δ<sub><i>w</i></sub> in block <i>b</i>(<i>w</i>) contributes</p>
+  <div class="eq" data-tex="c_w=\frac{\alpha_{b(w)}}{\operatorname{rms}\bigl(h_{b(w)}\bigr)}\,\Delta_w"></div>
+  <p>In loops 2 and 3, the gate mixes in the previous pass’s message <i>m</i>, built the same way from that pass’s blocks, with learned forget and message projections <i>f</i> and <i>g</i>:</p>
+  <div class="eq" data-tex="x'=\bigl(1-\tanh f\bigr)\odot x+\tanh g\odot m"></div>
+  <p>The share of a reader’s input owed to write <i>w</i> is the signed projection onto the actual input. Shares can be negative; they include normalization, routing and gating, so they are not raw attention probabilities. We average them over all 13,233 positions.</p>
+  <div class="eq" data-tex="s_w=\frac{\langle c_w,\,x'\rangle}{\langle x',\,x'\rangle}"></div>
+  <p>For coordinate 2027, we record for each layer visit ℓ and component <i>k</i> (attention or MoE) the raw write after the post-component convolution, which is the tensor actually added to the block state, and average over positions:</p>
+  <div class="eq" data-tex="\bar\Delta_{\ell,k}=\frac{1}{T}\sum_{t=1}^{T}\Delta_{\ell,k}(t)_{2027},\qquad T=13{,}233"></div>
+
+  <h3>3.2 Reproducing Lee et al</h3>
+  <div class="cols">
+    <figure><div class="img"><img src="gf/fig4.jpg" alt="Information-flow diagram from the article: inputs to the final readout traced back through the loops" loading="lazy"></div>
+      <figcaption><b>Figure 1A:</b> Information flow in Inkling 2 Mini, shown for the final readout; Lee et al (2026), Figure 4.</figcaption></figure>
+    <figure><div class="img"><img src="figs/fig4.png" alt="Heatmap of signed input projection shares by reader and source block" loading="lazy"></div>
+      <figcaption><b>Figure 1B:</b> Reproduction: signed input shares for every reader (rows, execution order, labelled from 0) by source block (columns). The final readout takes 0.965 of its input from Block 4.</figcaption></figure>
+  </div>
+  <p>Across all 193 readers, shares sum to 1 within 2 × 10⁻⁹, so the attribution accounts for each reader’s whole input. Each reader draws mostly on the block just before it, and the first pass’s Blocks 2 and 3 disappear by the third pass, because each pass resets to the prelude and sees the previous pass only through the gate.</p>
+  <p class="tcap">Table 1. Reproduction of Lee et al’s claims on the public Inkling 2 Mini checkpoint.</p>
+  <div class="scroll"><table>
+    <tr><th>Claim</th><th>Lee et al</th><th>This run</th><th>Reproduces?</th></tr>
+    <tr><td>Aligned pairs at |cos| ≥ 0.30</td><td>3,490</td><td>988</td><td>No</td></tr>
+    <tr><td>Writers at block ends</td><td>Concentrated</td><td>355 of 729 depth pairs at layers 6, 12, 18; 253 of 259 cross-loop at layer 18</td><td>Yes</td></tr>
+    <tr><td>Layer-6 depth writers target Block 4</td><td>Mostly</td><td>18 of 61 (Block 2: 40)</td><td>No</td></tr>
+    <tr><td>Cross-loop pairs single out layer 13</td><td>Yes</td><td>18 of 259 (layer 8: 70)</td><td>No</td></tr>
+    <tr><td>Coordinate 2027 at layer 18 flips sign in loop 3</td><td>+, +, −</td><td>+100.2, +76.4, −72.0</td><td>Yes</td></tr>
+    <tr><td>Previous Block 3 &gt; Block 2 for query readers</td><td>4 of 4</td><td>4 of 4, within 3 pp</td><td>Yes</td></tr>
+  </table></div>
+
+  <hr>
+  <h2>4. Extended Method</h2>
+  <p>We added no new experiment. Instead, every number was checked against the model’s own forward pass and against an independent aggregation before we compared it with the article, so that a disagreement could be blamed on the model rather than on our pipeline.</p>
+  <h3>4.1 Mathematical Proof</h3>
+  <p>The attribution is exact rather than approximate. The reader’s pre-gate input is a sum of per-write contributions, and the gated input is linear in <i>x</i> and <i>m</i>, so <i>x′</i> = Σ<sub><i>w</i></sub> <i>c′</i><sub><i>w</i></sub>, where <i>c′</i><sub><i>w</i></sub> applies the gate factor to each contribution. Projecting both sides onto <i>x′</i>:</p>
+  <div class="eq" data-tex="\sum_w s_w=\frac{\bigl\langle \sum_w c'_w,\ x'\bigr\rangle}{\langle x',x'\rangle}=\frac{\langle x',x'\rangle}{\langle x',x'\rangle}=1"></div>
+  <p>Any measured deviation from 1 is therefore a bug or roundoff, never a modelling choice, which makes the sum a strict test of the capture code.</p>
+  <h3>4.2 Control</h3>
+  <p>We introduce four controls:</p>
+  <p class="ctl">Control (i): Bitwise baseline</p>
+  <p>The model’s outputs with the capture hooks attached were compared with a run without them. They were bitwise equal (maximum absolute difference 0.0), so the capture itself does not perturb the computation.</p>
+  <p class="ctl">Control (ii): Per-capture reconstruction</p>
+  <p>Every capture checks that its contributions sum to the actual reader input. The worst relative reconstruction error of the raw writes over all 400 documents was 0.0067, and the shares summed to 1 within 2 × 10⁻⁹ with roundoff near 10⁻⁶.</p>
+  <p class="ctl">Control (iii): Independent FP64 aggregation</p>
+  <p>All 400 captures were audited, and every plotted mean matched an independent FP64 re-aggregation to within 2.2 × 10⁻¹⁶.</p>
+  <p class="ctl">Control (iv): Fixed threshold and the top-0.001% diagnostic</p>
+  <p>The threshold |cos| ≥ 0.30 was fixed before the run and never tuned. As a diagnostic only, we also took the article’s alternative description, the top 0.001% of all pairs, and report where that tail begins.</p>
+  <h3>4.3 Bugs fixed before the accepted run</h3>
+  <p>Two implementation bugs were found and fixed before the accepted run: a quantization scale shared across experts was being sliced per expert, and an activation hook read a query after the offloading library had already moved it off the GPU. Neither fix changed the sample, threshold or tolerances.</p>
+
+  <hr>
+  <h2>5. Results</h2>
+  <p>The activation results reproduce; the weight-alignment count does not. At |cos| ≥ 0.30 the public weights contain 988 writer–reader pairs, 71.7% fewer than the 3,490 reported. Taking the top 0.001% instead gives 3,681 pairs, close to the published count, but with a minimum |cos| of only 0.226.</p>
+  <div class="scroll"><table>
+    <tr><th>Selection</th><th class="n">Pairs</th><th>Note</th></tr>
+    <tr><td>Lee et al, |cos| &gt; 0.30</td><td class="n">3,490</td><td>Early-access weights</td></tr>
+    <tr><td>This run, |cos| ≥ 0.30</td><td class="n"><b>988</b></td><td>729 depth, 259 cross-loop</td></tr>
+    <tr><td>This run, top 0.001%</td><td class="n">3,681</td><td>Minimum |cos| = 0.226</td></tr>
+    <tr><td>All pairs</td><td class="n">368,050,176</td><td>3,538,944 writers × 104 readers</td></tr>
+  </table></div>
+  <p class="tcap">Table 2. Writer–reader pair counts. The fixed threshold is the primary result; the top-0.001% count is a diagnostic and is not substituted for it.</p>
+
+  <h3>5.1 Writers concentrate at block ends</h3>
+  <p>The shape of the writer distribution reproduces. In depth pairs, layers 6, 12 and 18 contribute 355 of 729 pairs (48.7%), and 355 of the 459 pairs inside Blocks 1–3 (77.3%).</p>
+  <div class="cols">
+    <figure><div class="img"><img src="gf/fig5.jpg" alt="Article chart of depth writer-reader pairs by writer layer" loading="lazy"></div>
+      <figcaption><b>Figure 2A:</b> Writer–reader pairs with highest alignment for depth-wise attention; Lee et al (2026), Figure 5.</figcaption></figure>
+    <figure><div class="img"><img src="figs/fig5.png" alt="Reproduced stacked bars of depth writer-reader pairs by writer layer" loading="lazy"></div>
+      <figcaption><b>Figure 2B:</b> Reproduction at |cos| ≥ 0.30 (x-axis counted from 0): 729 pairs, stacked by reader layer.</figcaption></figure>
+  </div>
+  <p>In cross-loop pairs, layer 18, the last looped layer, writes 253 of 259 (97.7%), and Block 3 writes 258 of 259. Where those writes land does not fully reproduce: depth writers at layer 6 hit Block 2 in 40 of 61 pairs and Block 4 in 18, and among cross-loop readers Block 2 takes 218 of 259, with layer 8 the largest (70) and layer 13 at 18.</p>
+  <div class="cols">
+    <figure><div class="img"><img src="gf/fig6.jpg" alt="Article chart of cross-loop writer-reader pairs by writer layer" loading="lazy"></div>
+      <figcaption><b>Figure 3A:</b> Writer–reader pairs with highest alignment for cross-loop attention; Lee et al (2026), Figure 6.</figcaption></figure>
+    <figure><div class="img"><img src="figs/fig6.png" alt="Reproduced stacked bars of cross-loop writer-reader pairs by writer layer" loading="lazy"></div>
+      <figcaption><b>Figure 3B:</b> Reproduction at |cos| ≥ 0.30 (x-axis counted from 0): 259 pairs, nearly all written at the end of the loop body.</figcaption></figure>
+  </div>
+
+  <h3>5.2 Coordinate 2027 flips sign on the final pass</h3>
+  <p>Layer 18 writes strongly positive values to coordinate 2027 in loops 1 and 2 and strongly negative values in loop 3, for both attention and MoE. The magnitudes sit close to the article’s chart, which we read by eye rather than digitize.</p>
+  <div class="cols">
+    <figure><div class="img"><img src="gf/fig7.jpg" alt="Article chart of attention and MoE writes to coordinate 2027" loading="lazy"></div>
+      <figcaption><b>Figure 4A:</b> Components writing to d<sub>2027</sub>; Lee et al (2026), Figure 7.</figcaption></figure>
+    <figure><div class="img"><img src="figs/fig7.png" alt="Reproduced attention and MoE writes to coordinate 2027 for all 48 layer visits" loading="lazy"></div>
+      <figcaption><b>Figure 4B:</b> Reproduction: mean raw writes for all 48 visits (layers counted from 0). Each pass peaks at its last layer; the third ends with the run’s largest negative write.</figcaption></figure>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Layer 18, pass</th><th class="n">Lee et al, attn / MoE (approx.)</th><th class="n">Attention</th><th class="n">MoE</th><th class="n">Total</th></tr>
+    <tr><td>Loop 1</td><td class="n">+17 / +83</td><td class="n">+15.76</td><td class="n">+84.41</td><td class="n">+100.17</td></tr>
+    <tr><td>Loop 2</td><td class="n">+30 / +45</td><td class="n">+30.53</td><td class="n">+45.87</td><td class="n">+76.41</td></tr>
+    <tr><td>Loop 3</td><td class="n">−31 / −46</td><td class="n">−28.45</td><td class="n">−43.52</td><td class="n">−71.97</td></tr>
+  </table></div>
+  <p class="tcap">Table 3. Mean raw writes to coordinate 2027 at layer 18. Article values are approximate readings of its Figure 7.</p>
+
+  <h3>5.3 Later passes read the previous pass’s Block 3</h3>
+  <p>For all four query readers, the previous pass’s Block 3 outweighs its Block 2, within three percentage points of the article’s panels. At layer 13 the previous Block 2 has fallen to about zero in both; there, the largest single source is the current pass’s Block 2 (56.0% in loop 2, 51.9% in loop 3).</p>
+  <div class="cols">
+    <figure><div class="img"><img src="gf/fig8.jpg" alt="Article panels of attention over blocks of earlier loops" loading="lazy"></div>
+      <figcaption><b>Figure 5A:</b> Attention patterns over blocks of earlier loops; Lee et al (2026), Figure 8.</figcaption></figure>
+    <figure><div class="img"><img src="figs/fig8.png" alt="Reproduced four panels of gated source projection shares for query readers" loading="lazy"></div>
+      <figcaption><b>Figure 5B:</b> Reproduction: gated source shares for the four query readers (panel titles count from 0, so layer6 is layer 7). Orange is the previous pass, blue the current pass, green the prelude.</figcaption></figure>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Query reader</th><th class="n">Lee et al B3 / B2 (%)</th><th class="n">This run B3 / B2 (%)</th></tr>
+    <tr><td>Loop 2, layer 7</td><td class="n">69 / 17</td><td class="n">67.0 / 17.9</td></tr>
+    <tr><td>Loop 2, layer 13</td><td class="n">39 / 0</td><td class="n">39.0 / 0.0</td></tr>
+    <tr><td>Loop 3, layer 7</td><td class="n">65 / 13</td><td class="n">62.0 / 15.0</td></tr>
+    <tr><td>Loop 3, layer 13</td><td class="n">42 / 0</td><td class="n">42.2 / 0.0</td></tr>
+  </table></div>
+  <p class="tcap">Table 4. Signed projection shares from the previous pass’s Blocks 3 and 2. Article values are the percentages displayed on its Figure 8.</p>
+
+  <h3>5.4 Why 988?</h3>
+  <p>The gap comes from the weights or how they are read, not from the data: the weight alignment uses no text, and no pair sits exactly at the threshold. The article’s 3,490 pairs above 0.30 is close to 0.001% of all pairs, so in its weights that tail began near 0.30; in ours it begins at 0.226. The ranking of strong pairs may be similar while every cosine is shrunk.</p>
+  <p>One mechanism would produce exactly that. The public checkpoint stores most expert down projections in a 4-bit format, with a few late layers in 8-bit. Quantization error is close to orthogonal to each writer direction, and adding orthogonal noise to a vector shrinks its |cos| with any fixed reader without reordering much. If the article analysed higher-precision early-access weights, its cosines would sit higher. This hypothesis is untested; three checks would test it:</p>
+  <ol>
+    <li>Compare per-layer pair counts between the 4-bit and 8-bit layers against the article’s per-layer bars. If quantization drives the gap, the 8-bit layers should lose fewer pairs.</li>
+    <li>Recompute with the authors’ weights or their dequantization code.</li>
+    <li>Compare per-pair cosines against the authors’ pair list, to see whether the ranking holds while the values shrink.</li>
+  </ol>
+
+  <h2>6. Limitations to declare</h2>
+  <p class="ctl">A. Checkpoint Identity and Precision</p>
+  <p>We used the public quantized checkpoint decoded to BF16. Whether it matches the authors’ early-access weights, and in what precision they were analysed, is not established. This is the leading candidate for the pair-count gap, but no controlled comparison was run.</p>
+  <p class="ctl">B. Independent Sample</p>
+  <p>Our 400 documents and 13,233 positions match the article’s counts, not its texts or positions. The activation results agree on a different sample, which strengthens them, but small magnitude differences may come from sampling.</p>
+  <p class="ctl">C. Raw versus Normalized Observables</p>
+  <p>We report raw coordinate-2027 writes. The article’s normalized outlier statistics were not reproduced: a mean of +32.4, about 46% of the squared norm, and its gap-coordinate percentages.</p>
+  <p class="ctl">D. No Causal Tests</p>
+  <p>No ablation, patching or steering was run. Weight alignment and correlated writes do not show that coordinate 2027 tags a pass, that it is necessary, or that the final-pass flip is a deliberate cleanup.</p>
+  <p class="ctl">E. Aggregates, not Tokens</p>
+  <p>Every activation result is a mean over positions, without confidence intervals. A mean preference for Block 3 does not mean every token prefers it.</p>
+  <p class="ctl">F. Figure 9 Deferred</p>
+  <p>The article’s lens comparison was out of scope; its protocol leaves too many details unspecified to reproduce faithfully.</p>
+
+  <h2>7. References</h2>
+  <ul>
+    <li>Lee, A., Krishnamurthy, K., Merullo, J., Balsam, D., and Lubana, E. S. (2026). <a href="https://www.goodfire.com/research/interpreting-inkling-2-mini">Interpreting Inkling 2 Mini</a>. Goodfire.</li>
+    <li>Thinking Machines. <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling-2-Mini</a>, revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9. Hugging Face.</li>
+    <li>Hugging Face Transformers. <a href="https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py">modeling_inkling2_loop.py</a>, pinned to commit fbdb715c.</li>
+    <li>Penedo, G., et al. (2024). The FineWeb Datasets. arXiv:2406.17557.</li>
+  </ul>
+  <p class="foot">Source code &amp; Colab notebooks will be updated soon</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const texOk=typeof katex!=='undefined';
+document.querySelectorAll('.eq').forEach(el=>{const t=el.dataset.tex;
+  if(texOk){try{katex.render(t,el,{displayMode:true,output:'mathml',throwOnError:false});return;}catch(e){}}
+  el.textContent=t;el.classList.add('raw');});
+
+const RAW=[[1,0,-0.04,-0.03],[1,1,-0.31,0.48],[1,2,-0.73,-0.34],[1,3,-3.75,-4.69],[1,4,-8.8,-7.35],[1,5,-13.39,-10.88],[1,6,-0.45,8.67],[1,7,1.98,7.4],[1,8,0.32,7.01],[1,9,-0.13,10.72],[1,10,7.37,20.63],[1,11,3.36,33.33],[1,12,1.9,2.34],[1,13,0.5,3.41],[1,14,1.3,4.23],[1,15,1.95,9.16],[1,16,10.12,10.6],[1,17,15.76,84.41],[2,6,10.87,10.25],[2,7,7.31,7.66],[2,8,2.52,7.05],[2,9,3.14,9.89],[2,10,9.62,14.55],[2,11,4.06,21.4],[2,12,2.72,3.15],[2,13,2.66,3.81],[2,14,4.16,5.64],[2,15,7.79,11.41],[2,16,12.3,9.28],[2,17,30.53,45.87],[3,6,13.88,12.25],[3,7,8.68,8.33],[3,8,4.03,7.95],[3,9,4.51,10.75],[3,10,9.74,14.87],[3,11,0.12,6.22],[3,12,3.06,4.05],[3,13,3.74,4.4],[3,14,4.75,8.03],[3,15,6.91,9.44],[3,16,0.03,-1.2],[3,17,-28.45,-43.52],[3,18,4.55,1.61],[3,19,4.47,0.81],[3,20,3.74,1.07],[3,21,1.17,-2.85],[3,22,-1.74,-6.73],[3,23,1.25,7.23]];
+const N=RAW.length,DY=.42,RC=1.5,DCAM=30,TAU=Math.PI*2;
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const V=RAW.map((d,i)=>{const tot=Math.round((d[2]+d[3])*100)/100,w=Math.sqrt(Math.min(1,Math.abs(tot)/100));
+  return {i,loop:d[0],layer:d[1]+1,att:d[2],moe:d[3],tot,w,r:.42+.4*w,th:(d[1]>=6&&d[1]<=17)?TAU*(d[1]-6)/12:0,a:(i-(N-1)/2)*DY,
+    sp:Array.from({length:3+Math.round(34*w)},()=>({rho:Math.sqrt(rnd()),phi:rnd()*TAU,ph:rnd()*TAU,rate:.6+rnd()*1.4}))};});
+const TOK=Array.from({length:12},()=>({rho:.2+.65*rnd(),phi:rnd()*TAU,off:rnd()*N,sp:.8+rnd()*.5}));
+const SEG=[{n:'Prelude',sub:'layers 1–6, once',a:0,b:5},{n:'Loop 1',sub:'layers 7–18',a:6,b:17},{n:'Loop 2',sub:'same layers again',a:18,b:29},{n:'Loop 3',sub:'layer 18 flips sign',a:30,b:41},{n:'Coda',sub:'layers 19–24, once',a:42,b:47}];
+const COL={ring:'238,244,255',thread:'rgba(238,244,255,.26)',pos:'#ffc24a',neg:'#8ef6ff'};
+const fmt=x=>(x<0?'−':'+')+Math.abs(x).toFixed(2);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage'),ro=document.getElementById('ro'),labs=document.getElementById('labs');
+let W=0,H=0,S=1,A,U,Vv,spin=0,last=0,hover=-1,focus=-1,drag=null,moved=false,P=[],TOP=[],RIGHT=[],BOT=[],lastRo='';
+const cam={yaw:-.62,pitch:.32,zoom:1,tx:0,ty:0,tz:0},goal={...cam};
+const add=(...v)=>[v.reduce((s,p)=>s+p[0],0),v.reduce((s,p)=>s+p[1],0),v.reduce((s,p)=>s+p[2],0)];
+const mul=(p,k)=>[p[0]*k,p[1]*k,p[2]*k];
+const centre=(v,s)=>add(mul(A,v.a),mul(U,RC*Math.cos(v.th+s)),mul(Vv,RC*Math.sin(v.th+s)));
+const local=(c,rad,ang)=>add(c,mul(U,rad*Math.cos(ang)),mul(Vv,rad*Math.sin(ang)));
+const portrait=()=>W<H*1.05;
+const baseYaw=()=>portrait()?-.31:-.62;
+function proj(p,sc=S,cx=W/2,cy=H*(portrait()?.42:.54)){
+  const x=p[0]-cam.tx,y=p[1]-cam.ty,z=p[2]-cam.tz,c1=Math.cos(cam.yaw),s1=Math.sin(cam.yaw),c2=Math.cos(cam.pitch),s2=Math.sin(cam.pitch);
+  const x1=x*c1-z*s1,z1=x*s1+z*c1,y2=y*c2-z1*s2,z2=y*s2+z1*c2,f=DCAM/(DCAM+z2);
+  return [cx+x1*f*sc*cam.zoom,cy-y2*f*sc*cam.zoom,z2,f];}
+function resize(){
+  const r=stage.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const pt=portrait();A=pt?[0,-1,0]:[1,0,0];U=pt?[1,0,0]:[0,1,0];Vv=[0,0,1];
+  const keep={...cam};Object.assign(cam,{yaw:baseYaw(),pitch:.32,zoom:1,tx:0,ty:0,tz:0});
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const e=RC+1;
+  for(const a of [V[0].a,V[N-1].a])for(const su of [-e,e])for(const sv of [-e,e]){const p=proj(add(mul(A,a),mul(U,su),mul(Vv,sv)),1,0,0);x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
+  S=Math.min(W*(pt?.62:.9)/(x1-x0),H*(pt?.66:.66)/(y1-y0));Object.assign(cam,keep);
+  if(!moved){goal.yaw=baseYaw();}}
+const LAB=SEG.map(s=>{const el=document.createElement('div');const loop=s.n.startsWith('Loop');el.className='lab'+(loop?' loop':'');
+  const b=document.createElement('b');b.textContent=s.n;const sm=document.createElement('small');sm.textContent=s.sub;el.append(b,sm);labs.append(el);
+  return {s,el,loop,x:null,y:null,side:null};});
+function placeLabels(){const side=portrait();
+  for(const L of LAB){const {a,b}=L.s;let best=Math.round((a+b)/2);
+    if(L.loop)for(let i=a;i<=b;i++){if(side?RIGHT[i][0]>RIGHT[best][0]:TOP[i][1]<TOP[best][1])best=i;}
+    const below=!side&&!L.loop;if(below)best=a===0?a+2:b-2;
+    const t=side?RIGHT[best]:below?BOT[best]:TOP[best];
+    if(L.x===null||reduce||L.side!==side){L.x=t[0];L.y=t[1];}else{L.x+=(t[0]-L.x)*.18;L.y+=(t[1]-L.y)*.18;}
+    L.side=side;L.el.classList.toggle('side',side);L.el.classList.toggle('below',below);
+    L.el.style.transform=side?`translate(${L.x}px,${L.y}px) translate(0,-50%)`:below?`translate(${L.x}px,${L.y}px) translate(-50%,0)`:`translate(${L.x}px,${L.y}px) translate(-50%,-100%)`;
+    const dim=focus>=0&&(focus<a||focus>b);
+    L.el.style.opacity=(L.x<-40||L.x>W+40||L.y<30||L.y>H+20)?0:dim?.22:1;}}
+function setRo(i){const k=String(i);if(k===lastRo)return;lastRo=k;ro.replaceChildren();const b=document.createElement('b');
+  if(i<0){b.textContent='48 layer visits';ro.append(b,document.createTextNode('Drag to orbit, hover a ring for its write, click to zoom in.'));return;}
+  const v=V[i];b.textContent=`Loop ${v.loop} · layer ${v.layer}`;ro.append(b,document.createTextNode(`attention ${fmt(v.att)} · MoE ${fmt(v.moe)} · total ${fmt(v.tot)}`));}
+function nearest(x,y){let best=-1,d=40*40;P.forEach((p,i)=>{const e=(p[0]-x)**2+(p[1]-y)**2;if(e<d){d=e;best=i;}});return best;}
+const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:goal.yaw,pitch:goal.pitch,m:0,touch:e.pointerType==='touch'};if(!drag.touch){cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';}});
+cv.addEventListener('pointermove',e=>{if(drag&&!drag.touch){drag.m+=Math.abs(e.movementX)+Math.abs(e.movementY);if(drag.m>6)moved=true;goal.yaw=drag.yaw+(e.clientX-drag.x)*.006;goal.pitch=Math.max(-.3,Math.min(1.2,drag.pitch+(e.clientY-drag.y)*.004));return;}if(!drag){const [x,y]=at(e);hover=nearest(x,y);cv.style.cursor=hover>=0?'pointer':'grab';}});
+cv.addEventListener('pointerup',e=>{if(!drag)return;if(drag.touch||drag.m<6){const [x,y]=at(e),i=nearest(x,y);if(drag.touch)hover=i;focus=(i===focus)?-1:i;goal.zoom=focus>=0?3:1;if(focus<0){goal.tx=goal.ty=goal.tz=0;}}drag=null;cv.style.cursor='grab';});
+cv.addEventListener('pointerleave',()=>{if(!drag)hover=-1;});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&focus>=0){focus=-1;goal.zoom=1;goal.tx=goal.ty=goal.tz=0;}});
+function frame(now){
+  const dt=Math.min(50,now-(last||now));last=now;
+  if(!reduce&&focus<0)spin+=dt*.00012;
+  const C=V.map(v=>centre(v,spin));
+  if(focus>=0)[goal.tx,goal.ty,goal.tz]=C[focus];
+  if(!drag&&!moved&&focus<0&&!reduce)goal.yaw+=(baseYaw()+.2*Math.sin(now*.00013)-goal.yaw)*.02;
+  for(const k in goal)cam[k]=reduce?goal[k]:cam[k]+(goal[k]-cam[k])*.08;
+  ctx.clearRect(0,0,W,H);
+  const vis=i=>focus>=0&&focus!==i?.35:1;
+  ctx.lineWidth=1;ctx.strokeStyle=COL.thread;ctx.globalAlpha=focus>=0?.45:1;
+  const TP=TOK.map(tk=>V.map((v,i)=>local(C[i],tk.rho*v.r,tk.phi+i*.22+spin)));
+  TP.forEach(pts=>{const q=pts.map(p=>proj(p));ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);
+    for(let i=1;i<q.length-1;i++)ctx.quadraticCurveTo(q[i][0],q[i][1],(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2);ctx.lineTo(q[N-1][0],q[N-1][1]);ctx.stroke();});
+  P=C.map(c=>proj(c));
+  const order=P.map((p,i)=>[p[2],i]).sort((a,b)=>b[0]-a[0]);
+  const zp=Math.max(.8,Math.min(2.2,S/45))*cam.zoom;
+  for(const [,i] of order){
+    const v=V[i],a=vis(i),hot=i===hover||i===focus;let tx=0,ty=1e9,rx=-1e9,ry=0,bx=0,by=-1e9;
+    ctx.beginPath();for(let k=0;k<=36;k++){const p=proj(local(C[i],v.r,TAU*k/36));k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);if(p[1]<ty){ty=p[1];tx=p[0];}if(p[0]>rx){rx=p[0];ry=p[1];}if(p[1]>by){by=p[1];bx=p[0];}}
+    TOP[i]=[tx,ty];RIGHT[i]=[rx,ry];BOT[i]=[bx,by];
+    ctx.globalAlpha=1;ctx.strokeStyle=`rgba(${COL.ring},${hot?1:(.28+.5*v.w)*a})`;ctx.lineWidth=hot?2.4:1+v.w*1.2;ctx.stroke();
+    ctx.fillStyle=v.tot>=0?COL.pos:COL.neg;
+    for(const s of v.sp){const p=proj(local(C[i],s.rho*v.r,s.phi+spin));
+      ctx.globalAlpha=a*(reduce?.85:.3+.7*(.5+.5*Math.sin(now*.002*s.rate+s.ph)));
+      ctx.beginPath();ctx.arc(p[0],p[1],(1+2.2*v.w)*p[3]*zp,0,TAU);ctx.fill();}}
+  if(!reduce)TOK.forEach((tk,j)=>{const h=(now*.0035*tk.sp+tk.off)%(N-1),i0=Math.floor(h),fr=h-i0,pts=TP[j];
+    const p=proj(add(mul(pts[i0],1-fr),mul(pts[i0+1],fr)));ctx.globalAlpha=vis(i0);ctx.fillStyle=V[i0].tot>=0?COL.pos:COL.neg;
+    ctx.beginPath();ctx.arc(p[0],p[1],2.8*Math.max(.8,p[3]*cam.zoom),0,TAU);ctx.fill();});
+  ctx.globalAlpha=1;placeLabels();setRo(hover>=0?hover:focus);requestAnimationFrame(frame);}
+new ResizeObserver(resize).observe(stage);
+resize();requestAnimationFrame(frame);
+}
+</script>
+
+</body>
+</html>

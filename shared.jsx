@@ -24,6 +24,17 @@ const PROFILE = {
 
 const WRITING = [
   {
+    title: 'Reverse engineering a looped transformer: Inkling 2 mini',
+    date:  'Dec 2026',
+    kind:  'Interpretability, Inkling 2 Mini',
+    desc:  'When a transformer runs the same layers three times, how does each pass know which one it is on?',
+    href:  'inkling-2-mini/',
+    figure: {
+      src:     'inkling-loop-coil.png',
+      caption: 'Reproducing Lee et al (Goodfire) on looped-transformer information flow',
+    },
+  },
+  {
     title: 'Geometric Representations of Death in Neural Networks',
     date:  'June 2026',
     kind:  'Interpretability, Llama-3.1-8B',
