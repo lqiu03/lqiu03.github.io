@@ -40,14 +40,14 @@ export function Shelf({ width, phone, openId, onToggle }: { width: number; phone
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    try { scene.current = new ShelfScene(canvas.current!); } catch { setFailed(true); } // no WebGL: the list below still works
+    try { scene.current = new ShelfScene(canvas.current!); } catch { setFailed(true); } // no WebGL
     return () => { scene.current?.dispose(); scene.current = null; };
   }, []);
   useEffect(() => { scene.current?.layout(rows, width, side, rowH, scale).catch(() => setFailed(true)); }, [rows, width, side, rowH, scale]);
   useEffect(() => { scene.current?.set(hover, openId); }, [hover, openId]);
 
   const pitch = ABOVE + rowH + BELOW;
-  if (failed) return null;
+  if (failed) return <p className="muted">The 3D shelf couldn’t load in this browser.</p>;
   return (
     <section className="shelf" aria-label="Bookshelf" style={{ height: pitch * rows.length }}
       onPointerMove={e => { if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); scene.current?.lean(((e.clientX - r.left) / r.width) * 2 - 1); } }}
@@ -59,7 +59,7 @@ export function Shelf({ width, phone, openId, onToggle }: { width: number; phone
             const open = book.id === openId;
             const left = open ? Math.min(width - w - 6, Math.max(6, x + t / 2 - w / 2)) : x; // the turned cover is the target once it's out
             return (
-              <button key={book.id} type="button" className="hit" data-id={book.id} data-from="shelf" aria-pressed={open}
+              <button key={book.id} type="button" className="hit" data-id={book.id} aria-pressed={open}
                 aria-label={`${label(book)}, finished ${formatDate(book.finish_date)}`}
                 style={{ left, width: open ? w : t, height: h, zIndex: open ? 1 : undefined }}
                 onPointerEnter={e => e.pointerType === 'mouse' && setHover(book.id)} onPointerLeave={() => setHover(null)}
@@ -67,7 +67,7 @@ export function Shelf({ width, phone, openId, onToggle }: { width: number; phone
                 onClick={() => onToggle(book)} />
             );
           })}
-          {row.months.map(({ m, x }) => <span className="label" key={m} style={{ left: x }} aria-hidden="true">{monthName(m, 'short')}</span>)}
+          {row.months.map(({ m, x }) => <span className="label" key={m} style={{ left: x }} aria-hidden="true">{monthName(m)}</span>)}
         </div>
       ))}
     </section>
