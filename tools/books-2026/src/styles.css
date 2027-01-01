@@ -21,8 +21,13 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 &.embedded { padding: 0; margin-bottom: 24px; }
 .column { max-width: 1120px; margin: 0 auto; }
 .shifter { transition: transform var(--slide); }
-.name { font-weight: 600; padding: 28px 0 0; }
-&.embedded .name { padding: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
+&.embedded .top { padding-top: 0; }
+.name { font-weight: 600; }
+.langs { display: flex; margin-right: -12px; }
+.langs button { min-width: 44px; height: 44px; font-size: var(--small); letter-spacing: .08em; color: var(--muted); }
+.langs button[aria-pressed="true"] { color: var(--ink); text-decoration: underline 1px; text-underline-offset: 6px; }
+.bar .langs { margin: 0; }
 
 /* Shelf: one canvas, with invisible buttons lined up over the spines */
 .shelf { position: relative; }

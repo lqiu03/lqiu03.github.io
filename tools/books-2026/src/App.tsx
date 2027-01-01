@@ -1,13 +1,18 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { books, type Book } from './data';
+import { books, type Book, type Lang } from './data';
 import { Panel } from './Panel';
 import { Shelf } from './Shelf';
 
 const PANEL = 460;
 const GUTTER = 32;
+const KEY = 'books2026.lang';
+const savedLang = (): Lang => {
+  try { return localStorage.getItem(KEY) === 'zh' ? 'zh' : 'en'; } catch { return 'en'; }
+};
 
 /** `embedded` is the version inside the Reading section of the home page. */
 export function App({ embedded }: { embedded: boolean }) {
+  const [lang, setLang] = useState(savedLang);
   const [openId, setOpenId] = useState<string | null>(null);
   const [vw, setVw] = useState(document.documentElement.clientWidth); // without the scrollbar
   const [column, setColumn] = useState({ left: 0, width: 0 });
@@ -63,19 +68,29 @@ export function App({ embedded }: { embedded: boolean }) {
 
   const phone = vw <= 640;
   const open = books.find(b => b.id === openId) ?? null;
+  const choose = (next: Lang) => {
+    setLang(next);
+    try { localStorage.setItem(KEY, next); } catch { /* private window: the choice just isn't kept */ }
+  };
+  const langs = (
+    <div className="langs" role="group" aria-label="Language of titles and authors">
+      <button type="button" aria-pressed={lang === 'en'} aria-label="English" onClick={() => choose('en')}>EN</button>
+      <button type="button" aria-pressed={lang === 'zh'} aria-label="中文" lang="zh" onClick={() => choose('zh')}>中</button>
+    </div>
+  );
   const H1 = embedded ? 'h3' : 'h1';
   const Main = embedded ? 'div' : 'main';
   return (
     <div className={`b26 page${embedded ? ' embedded' : ''}`}>
       <div className="column" ref={columnRef}>
         <div className="shifter" style={{ transform: shift ? `translateX(${-shift}px)` : undefined }}>
-          <H1 className="name">2026 in Books</H1>
+          <div className="top"><H1 className="name">2026 in Books</H1>{langs}</div>
           <Main>
-            {column.width > 0 && <Shelf width={column.width} phone={phone} openId={openId} onToggle={toggle} />}
+            {column.width > 0 && <Shelf lang={lang} width={column.width} phone={phone} openId={openId} onToggle={toggle} />}
           </Main>
         </div>
       </div>
-      <Panel book={open} heading={embedded ? 'h4' : 'h2'} width={Math.min(PANEL - 66, vw - 40)} onStep={step} onClose={close} />
+      <Panel book={open} lang={lang} toggle={langs} heading={embedded ? 'h4' : 'h2'} width={Math.min(PANEL - 66, vw - 40)} onStep={step} onClose={close} />
     </div>
   );
 }

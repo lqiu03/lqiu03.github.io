@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import type { Book } from './data';
-import { aim, contactShadow, createRenderer, ease, light, makeBook, still } from './model';
+import type { Book, Lang } from './data';
+import { aim, contactShadow, createRenderer, ease, light, makeBook, spineTexture, still } from './model';
 
 export const ABOVE = 44; // space over each shelf for a pulled-out book
 export const BELOW = 92; // and under it for the floor and month names
@@ -8,7 +8,7 @@ export interface Placed { book: Book; x: number; w: number; h: number; t: number
 export interface Row { books: Placed[] }
 
 interface Item extends Placed {
-  group: THREE.Group; shadow: THREE.Mesh; row: number; jitter: number; back: number;
+  group: THREE.Group; spineFace: THREE.MeshStandardMaterial; shadow: THREE.Mesh; row: number; jitter: number; back: number;
   pull: number; turn: number; x0: number; shift: number;
 }
 
@@ -22,12 +22,13 @@ export class ShelfScene {
   private hover: string | null = null; private open: string | null = null;
   private look = 0; private lookTo = 0;
   private frame = 0; private last = 0; private build = 0;
+  private lang: Lang = 'en';
 
   constructor(canvas: HTMLCanvasElement) { this.renderer = createRenderer(canvas); }
 
   async layout(rows: Row[], width: number, side: number, rowH: number, scale: number) {
-    const build = ++this.build;
-    const made = await Promise.all(rows.flatMap((r, row) => r.books.map(async p => ({ p, row, model: await makeBook(p.book, scale) }))));
+    const build = ++this.build, lang = this.lang;
+    const made = await Promise.all(rows.flatMap((r, row) => r.books.map(async p => ({ p, row, model: await makeBook(p.book, scale, lang) }))));
     if (build !== this.build) return made.forEach(m => free(m.model.group));
     this.clear();
     this.width = width; this.side = side; this.rowH = rowH;
@@ -40,6 +41,17 @@ export class ShelfScene {
     });
     this.renderer.setSize(width + side * 2, rows.length * (ABOVE + rowH + BELOW), false);
     if (still()) this.settle();
+    this.wake();
+    if (lang !== this.lang) await this.relabel(this.lang);
+  }
+
+  /** Swaps the lettering on the spines without touching the books. */
+  async relabel(lang: Lang) {
+    this.lang = lang;
+    const build = this.build, items = this.items;
+    const art = await Promise.all(items.map(i => spineTexture(i.book, lang)));
+    if (build !== this.build || lang !== this.lang || items !== this.items) return art.forEach(t => t.dispose());
+    items.forEach((i, n) => { i.spineFace.map!.dispose(); i.spineFace.map = art[n]; });
     this.wake();
   }
 

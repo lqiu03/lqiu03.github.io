@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { books, formatDate, label, monthName, type Book } from './data';
+import { books, formatDate, monthName, titleOf, type Book, type Lang } from './data';
 import { modelOf } from './model';
 import { ABOVE, BELOW, ShelfScene, type Row } from './shelfScene';
 
@@ -31,7 +31,7 @@ function arrange(width: number, phone: boolean) {
   return { rows: pack(lo, width), scale: lo, rowH: Math.ceil(Math.max(...books.map(b => modelOf(b).h)) * lo) };
 }
 
-export function Shelf({ width, phone, openId, onToggle }: { width: number; phone: boolean; openId: string | null; onToggle: (b: Book) => void }) {
+export function Shelf({ lang, width, phone, openId, onToggle }: { lang: Lang; width: number; phone: boolean; openId: string | null; onToggle: (b: Book) => void }) {
   const { rows, scale, rowH } = useMemo(() => arrange(width, phone), [width, phone]);
   const side = phone ? 18 : 90; // canvas beyond the column, so shadows aren't cut off
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -43,6 +43,7 @@ export function Shelf({ width, phone, openId, onToggle }: { width: number; phone
     try { scene.current = new ShelfScene(canvas.current!); } catch { setFailed(true); } // no WebGL
     return () => { scene.current?.dispose(); scene.current = null; };
   }, []);
+  useEffect(() => { scene.current?.relabel(lang).catch(() => { /* keep the old lettering */ }); }, [lang]);
   useEffect(() => { scene.current?.layout(rows, width, side, rowH, scale).catch(() => setFailed(true)); }, [rows, width, side, rowH, scale]);
   useEffect(() => { scene.current?.set(hover, openId); }, [hover, openId]);
 
@@ -60,7 +61,7 @@ export function Shelf({ width, phone, openId, onToggle }: { width: number; phone
             const left = open ? Math.min(width - w - 6, Math.max(6, x + t / 2 - w / 2)) : x; // the turned cover is the target once it's out
             return (
               <button key={book.id} type="button" className="hit" data-id={book.id} aria-pressed={open}
-                aria-label={`${label(book)}, finished ${formatDate(book.finish_date)}`}
+                aria-label={`${titleOf(book, lang)}, finished ${formatDate(book.finish_date)}`}
                 style={{ left, width: open ? w : t, height: h, zIndex: open ? 1 : undefined }}
                 onPointerEnter={e => e.pointerType === 'mouse' && setHover(book.id)} onPointerLeave={() => setHover(null)}
                 onFocus={e => e.currentTarget.matches(':focus-visible') && setHover(book.id)} onBlur={() => setHover(null)}

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import models from './data/models.json';
-import { coverUrl, spineUrl, type Book } from './data';
+import { coverUrl, spineUrl, type Book, type Lang } from './data';
 
 export interface Model { h: number; w: number; t: number; bg: string; hard: boolean; crop: number[] | null }
 /** Size in mm, cloth colour and binding of every book. */
@@ -25,7 +25,8 @@ const texture = (c: HTMLCanvasElement) => {
 };
 
 /** Spine art, darkened a little where it rolls into the joints. */
-function spineTexture(img: HTMLImageElement) {
+export async function spineTexture(b: Book, lang: Lang) {
+  const img = await loadImage(spineUrl(b, lang));
   const [c, g] = canvas(img.width, img.height);
   g.drawImage(img, 0, 0);
   const shade = g.createLinearGradient(0, 0, c.width, 0);
@@ -89,9 +90,9 @@ function contactTexture() {
  * One standing book, spine toward +z, front cover toward +x, origin at the middle of its footprint.
  * `s` is scene units per mm.
  */
-export async function makeBook(b: Book, s: number) {
+export async function makeBook(b: Book, s: number, lang: Lang) {
   const m = modelOf(b);
-  const [art, photo] = await Promise.all([loadImage(spineUrl(b)), loadImage(coverUrl(b))]);
+  const [art, photo] = await Promise.all([spineTexture(b, lang), loadImage(coverUrl(b))]);
   const h = m.h * s, w = m.w * s, t = m.t * s;
   const board = Math.min(t * 0.12, (m.hard ? 2.6 : 0.5) * s);
   const roll = Math.min(t * (m.hard ? 0.24 : 0.16), (m.hard ? 7 : 2.4) * s); // how far the spine curves back at its edges
@@ -112,7 +113,8 @@ export async function makeBook(b: Book, s: number) {
     pos.setZ(i, w / 2 - roll * u ** (m.hard ? 2.6 : 6));
   }
   spine.computeVertexNormals();
-  add(spine, new THREE.MeshStandardMaterial({ ...look, map: spineTexture(art), side: THREE.DoubleSide, shadowSide: THREE.DoubleSide }));
+  const spineFace = new THREE.MeshStandardMaterial({ ...look, map: art, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide });
+  add(spine, spineFace);
 
   // Boards. On a box's +x face the image runs toward -z, so its left edge meets the spine.
   const plain = new THREE.MeshStandardMaterial({ ...look, color: m.bg });
@@ -127,7 +129,7 @@ export async function makeBook(b: Book, s: number) {
   add(new THREE.BoxGeometry(t - board * 2, h - inset * 2, block), paper).position.set(0, 0, w / 2 - roll * 0.9 - block / 2);
 
   group.children.forEach(c => { c.position.y += h / 2; });
-  return { group, h, w, t };
+  return { group, spineFace, h, w, t };
 }
 
 /** Soft dark patch where a book meets the floor. */
