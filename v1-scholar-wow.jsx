@@ -321,7 +321,7 @@ function installBookshelfSettle(root) {
     const reading = root.querySelector('#reading');
     if (!reading) return;
     const spines = Array.from(reading.querySelectorAll('button'))
-      .filter(b => b.offsetHeight > 150);
+      .filter(b => b.offsetHeight > 150 && !b.closest('books-2026'));
     spines.forEach((s, i) => {
       const jitter = (hashish(i) % 220);
       s.style.animationDelay = `${(i * 6 + jitter) % 900}ms`;

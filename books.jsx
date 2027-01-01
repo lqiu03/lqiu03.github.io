@@ -354,6 +354,9 @@ function ReadingShelf({ inline = false }) {
       hint="Readings is one of my biggest identities, and I read ~80 books a year. Always looking for new book recs!"
       inline={inline}>
 
+      {/* 2026 in Books. Source in tools/books-2026, built into reading-2026/ */}
+      <books-2026 style={{ display: 'block' }} />
+
       {/* Prominent shuffle CTA — centered, primary action */}
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center',

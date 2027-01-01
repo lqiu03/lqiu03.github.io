@@ -23,6 +23,9 @@ python3 -m http.server 8000
 - `v1-scholar-wow.jsx` — motion layer
 - `books.jsx` — reading bookshelf
 - `books-data.js` — reading-list data
+- `tools/books-2026/` — source for "2026 in Books" (Vite + React). `npm install && npm run build` there writes `reading-2026/`
+- `reading-2026/` — built output, embedded in the Reading section and also served at `/reading-2026/`. Don't edit by hand. `npm run data` there rebuilds the covers and typeset spines (needs Google Chrome)
+- `tools/douban-export.js` — regenerates `books-data.js` from a logged-in Douban tab
 - `shared.jsx` — profile, writing, and the headshot component
 - `headshot.jpg` — portrait
 

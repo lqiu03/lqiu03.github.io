@@ -1,0 +1,70 @@
+// One hand-made spine per book, matched to its cover.
+// [height in mm, background, text, face, extras]
+// faces: song and kai are Chinese serif and brush, hei is Chinese sans, serif and sans are for English.
+// extras: cap / foot = colour block at the top / bottom, accent = author and publisher colour,
+//         rule = thin lines, label = pasted paper label, hard = hardcover, crop = part of the cover photo to use [x, y, w, h]
+export const spines = {
+  30475749: [210, '#1f5550', '#f1efe8', 'hei', { accent: '#b9c4c0' }],
+  1051659: [203, '#3f6a45', '#f6f3e6', 'song', { foot: '#cdd89a' }],
+  3548450: [210, '#f6f4ef', '#2b2a33', 'song', { cap: '#6d71aa' }],
+  26838822: [230, '#f1eeec', '#2a2727', 'song', { cap: '#9c9b9c', accent: '#b93257' }],
+  7808637: [229, '#25625f', '#e9dfc6', 'serif', {}],
+  1048529: [203, '#efece9', '#23201f', 'song', { cap: '#de7a3a' }],
+  35271702: [229, '#f5f0d2', '#3a3835', 'sans', { accent: '#b5322c' }],
+  4635258: [220, '#1f5f66', '#f6c44c', 'song', { hard: true, foot: '#f08a2c', crop: [0.35, 0.11, 0.5, 0.78] }],
+  25796122: [210, '#a9aaaa', '#232323', 'hei', { accent: '#7c2f24' }],
+  37104180: [226, '#3a3024', '#f0e7cf', 'song', { hard: true, rule: '#b59a5f' }],
+  37227877: [230, '#02529c', '#f6efd9', 'song', { hard: true, rule: '#e0b560', accent: '#e8c987' }],
+  7060185: [210, '#a95526', '#fff2dc', 'song', {}],
+  4619176: [215, '#b9ada2', '#2e2620', 'song', { hard: true }],
+  30334633: [210, '#015f49', '#fdf8ea', 'song', { accent: '#d3a84c' }],
+  34661992: [210, '#413368', '#fca5b2', 'hei', {}],
+  4131380: [230, '#e3ddc5', '#1f1c22', 'song', { cap: '#16131f' }],
+  35773569: [215, '#553a2e', '#f1e6dc', 'song', { hard: true, foot: '#f4eee8' }],
+  26337446: [210, '#e6e5dd', '#222222', 'hei', { foot: '#d43428', crop: [0.01, 0.03, 0.87, 0.95] }],
+  6781794: [203, '#bfd0ca', '#9a2622', 'kai', {}],
+  36959469: [215, '#957a6e', '#1d1512', 'hei', { hard: true }],
+  25887921: [210, '#1b5457', '#f1ead6', 'song', { accent: '#e0a566' }],
+  34886656: [195, '#71363c', '#eadfae', 'song', { hard: true, rule: '#c9b982' }],
+  30331835: [203, '#efeee9', '#0b0b0b', 'hei', {}],
+  1865170: [198, '#3a1a20', '#ffffff', 'sans', { accent: '#f0a263', crop: [0, 0.035, 1, 0.93] }],
+  36168149: [215, '#c9581a', '#fff6e6', 'song', {}],
+  3014444: [200, '#54499a', '#f2eeff', 'song', {}],
+  26691310: [203, '#101013', '#f4f1ea', 'sans', { accent: '#c8a374' }],
+  26727149: [203, '#3b9af2', '#0b1725', 'hei', { foot: '#f7f8f8' }],
+  26702897: [230, '#f5f1ec', '#98492a', 'song', { cap: '#a7603f' }],
+  1005354: [203, '#f2f1ee', '#231f1c', 'song', { cap: '#e0922f' }],
+  1417641: [203, '#f9f9e6', '#2d2e2e', 'sans', { cap: '#3c3d3d' }],
+  26874890: [210, '#f5b336', '#1d1611', 'hei', { cap: '#1b1512' }],
+  1461672: [215, '#f8f8f4', '#48634f', 'serif', {}],
+  38219563: [210, '#17151c', '#ffffff', 'hei', { foot: '#c81e28' }],
+  35606536: [210, '#cfa637', '#3b2214', 'hei', { hard: true }],
+  1754836: [210, '#8a7350', '#fff8ea', 'hei', { foot: '#f3f0ee' }],
+  3014165: [198, '#35503f', '#ffffff', 'sans', { accent: '#f3a6a0', crop: [0, 0.035, 0.985, 0.925] }],
+  36455065: [215, '#83302d', '#f3dfc8', 'song', { hard: true }],
+  38392187: [188, '#6d554c', '#f5ecdf', 'song', { accent: '#e2b070' }],
+  26864224: [230, '#faf9f5', '#2b2724', 'song', { rule: '#e09a2c' }],
+  1290256: [203, '#f3f3f1', '#201d1c', 'song', { cap: '#d9663a' }],
+  3898308: [210, '#54802f', '#fffbe8', 'song', { accent: '#f2dc6a' }],
+  37245368: [225, '#2b2e5a', '#dfe0ee', 'kai', { hard: true, rule: '#8c8fb8', crop: [0.375, 0.07, 0.475, 0.86] }],
+  1012307: [203, '#ebe3dc', '#26231f', 'hei', { cap: '#1f1b1a' }],
+  26997750: [198, '#141214', '#e4e6f2', 'serif', { accent: '#f08a76' }],
+  2971046: [203, '#4b4a4d', '#f5e6c0', 'song', { foot: '#c9ab74' }],
+  3232711: [196, '#8c4b36', '#fff5e2', 'serif', { foot: '#f8f6f1' }],
+  10355298: [230, '#fbf8d8', '#a02a25', 'song', { accent: '#5a4a30' }],
+  34913213: [210, '#3b7a46', '#f8f1df', 'song', { accent: '#ffc274' }],
+  19970664: [230, '#fbf8d8', '#a02a25', 'song', { accent: '#5a4a30' }],
+  35200649: [215, '#3c90ce', '#0c1822', 'song', { hard: true }],
+  6712407: [210, '#fbe94f', '#191617', 'song', {}],
+  37898254: [215, '#2f2a2a', '#fb8590', 'song', { hard: true, cap: '#024da1' }],
+  3054785: [203, '#d20b60', '#fff6e0', 'kai', {}],
+  26791563: [215, '#5d1419', '#4a1a14', 'song', { hard: true, label: '#dfd3ab', accent: '#e6d6a6' }],
+};
+const SHORT = { '生活·读书·新知三联书店': '三联书店', 'Oxford University Press, USA': 'Oxford', 'Stanford University Press': 'Stanford', 'Penguin Classics': 'Penguin',
+  'Vintage Books': 'Vintage', 'Vintage Classics': 'Vintage', 'Hackett Publishing Company': 'Hackett', 'Kessinger Publishing': 'Kessinger', '群众': '群众出版社' };
+/** Publisher from Douban's "author / translator / publisher / date / price" line. */
+export function publisher(line) {
+  const parts = line.split(' / ');
+  while (/^\d|元$|^(USD|GBP|NT\$|\$)/.test(parts.at(-1))) parts.pop();
+  return SHORT[parts.at(-1)] ?? parts.at(-1);
+}

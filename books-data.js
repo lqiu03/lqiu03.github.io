@@ -1,5 +1,435 @@
 window.BOOKS_DATA = [
  {
+  "title": "亲和力",
+  "author": "[德] 歌德",
+  "date": "2026-12-25",
+  "rating": 4,
+  "note": "刚开始读《魔山》，发现这本歌德是托马斯曼的启蒙，于是赶紧来看。有时候这个世界像族谱，我喜欢的作家们之间也互相欣赏",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26791563/"
+ },
+ {
+  "title": "夜莺与古瓮 : 济慈诗歌精粹",
+  "author": "约翰·济慈",
+  "date": "2026-12-23",
+  "rating": 5,
+  "note": "Keats! 今年在罗马没能见到你，我一定会回来的",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/3054785/"
+ },
+ {
+  "title": "八月炮火",
+  "author": "[美] 巴巴拉·塔奇曼",
+  "date": "2026-12-11",
+  "rating": 4,
+  "note": "补 2022夏读完",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/30258604/"
+ },
+ {
+  "title": "奥斯维辛 : 一部历史",
+  "author": "[英] 劳伦斯·里斯",
+  "date": "2026-12-11",
+  "rating": 4,
+  "note": "补 2022夏读完",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26861418/"
+ },
+ {
+  "title": "娜塔莎之舞 : 俄罗斯文化史",
+  "author": "[英] 奥兰多·费吉斯",
+  "date": "2026-12-11",
+  "rating": 5,
+  "note": "补 2022夏读完",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/27619602/"
+ },
+ {
+  "title": "我弥留之际",
+  "author": "(美)威廉·福克纳",
+  "date": "2026-12-08",
+  "rating": 5,
+  "note": "🥹🥹🥹福克纳，你好喜欢写各种社会上苦难，具象化的填满你的角色们，你的文笔在我读的虚构小说家里独一无二，优美，富有深度，但是为什么拆开我就看不懂了呢？ 10/10",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/37898254/"
+ },
+ {
+  "title": "巴黎评论·作家访谈1 : 第一卷",
+  "author": "美国《巴黎评论》编辑部",
+  "date": "2026-12-05",
+  "rating": 5,
+  "note": "“当海明威站在“工作台”前写作时，他膝盖正对书架上立着弗吉尼亚•伍尔夫的《普通读者》…” 天吶，我最喜欢的作家在读我喜欢的书🥹🥹🥹",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/6712407/"
+ },
+ {
+  "title": "死亡赋格 : 保罗·策兰诗精选",
+  "author": "保罗·策兰",
+  "date": "2026-12-04",
+  "rating": 3,
+  "note": "翻译质量一般",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/35200649/"
+ },
+ {
+  "title": "柏拉图对话中的神 : 薇依论古希腊文学",
+  "author": "西蒙·薇依、Simone Weil",
+  "date": "2026-12-01",
+  "rating": 5,
+  "note": "三位一体，理想国，会饮，伊利亚特…读的所有古典大部头在这一刻串联了起来，这是2026我的最爱",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/19970664/"
+ },
+ {
+  "title": "失踪的人",
+  "author": "[奥地利] 弗朗茨·卡夫卡",
+  "date": "2026-11-20",
+  "rating": 5,
+  "note": "补",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/34913213/"
+ },
+ {
+  "title": "论柏拉图的《会饮》",
+  "author": "【美】施特劳斯 著、伯纳德特 编",
+  "date": "2026-11-19",
+  "rating": 4,
+  "note": "不如写machiavelli那篇，但施特劳斯是个伟大的希腊学者，很捧场了",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/10355298/"
+ },
+ {
+  "title": "Symposium",
+  "author": "Plato",
+  "date": "2026-11-19",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3232711/"
+ },
+ {
+  "title": "失窃的信",
+  "author": "[美] 爱伦·坡",
+  "date": "2026-11-11",
+  "rating": 4,
+  "note": "读佛洛伊德的精神分析要读拉康，读拉康他让我去Edgar Po，哲学真的似祖谱",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/2971046/"
+ },
+ {
+  "title": "Orlando",
+  "author": "Virginia Woolf",
+  "date": "2026-11-11",
+  "rating": 5,
+  "note": "为什么沃尔夫选择了自尽🥹",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26997750/"
+ },
+ {
+  "title": "规训与惩罚 : 监狱的诞生",
+  "author": "[法] 米歇尔·福柯",
+  "date": "2026-11-04",
+  "rating": 5,
+  "note": "补 暑假读的",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1012307/"
+ },
+ {
+  "title": "巴黎的忧郁",
+  "author": "[法] 夏尔 - 皮埃尔·波德莱尔",
+  "date": "2026-11-04",
+  "rating": 4,
+  "note": "用法语读的",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/37245368/"
+ },
+ {
+  "title": "一个青年艺术家的画像",
+  "author": "[爱尔兰] 詹姆斯·乔伊斯",
+  "date": "2026-10-29",
+  "rating": 5,
+  "note": "都柏林的酒店及其昂贵，最终选择了一个中等价位的公寓酒店。抵达入住的当天我被附近教堂的钟声吸引了注意力，它一小时响一次，声音堪比圣母院似的古铜声。我朋友和我说，这是St Patrick，爱尔兰岛最古老的教堂。在乔伊斯的世界里，他无时无刻不在提及宗教，以及映射它强加的枷锁。100年过去了，一代来一代去，可是都柏林什么都没有变。跑题一下，《青年画像》比什么纪德写的好多了，Dedalus就是乔伊斯的虚构本体，另外，我也好想我的名字以希腊神命名，9/10",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/3898308/"
+ },
+ {
+  "title": "多元的宇宙",
+  "author": "威廉·詹姆士、[美国] 威廉·詹姆斯",
+  "date": "2026-10-29",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1290256/"
+ },
+ {
+  "title": "宗教经验之种种",
+  "author": "[美]威廉•詹姆斯",
+  "date": "2026-10-29",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26864224/"
+ },
+ {
+  "title": "死者",
+  "author": "[爱尔兰] 詹姆斯·乔伊斯",
+  "date": "2026-09-29",
+  "rating": 5,
+  "note": "站在都柏林市中心的格雷莎姆酒店外，背靠着有轨电车站台已经生锈的扶手，取代电车的是呼啸而过的出租车和绿色巴士，都柏林人最喜欢的颜色。我望着酒店，百年前的乔伊斯也在同一平行时空，以这里为原型合上了《都柏林人》的终章。一代来，一代去，地长存",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/38392187/"
+ },
+ {
+  "title": "追忆似水年华·第三卷 : 盖尔芒特家那边",
+  "author": "[法]马塞尔·普鲁斯特",
+  "date": "2026-09-29",
+  "rating": 5,
+  "note": "03:49am，读《追忆》的第四年，终于合上了卷三。还记得我把头转向无人的角落，拉过衣领盖过嘴 —已经微微张开，没有声音。手掌压下去，勾着领口。眼睛在分秒内还是花了，可我还在公共场合，不能哭出声，《追忆》世界里我最喜欢的角色也去世了。卷一是儿时，卷二是少年，卷三是在巴黎努力跻身上流的沙龙 —很像刚毕业的我，寻找social mobility的机会。外祖母的谢幕是我一定会抵达的同一平行时空，只不过今日我大概，还停留在卷二 普鲁斯特，我来到了巴黎给你扫墓了，你的读者没有忘记你💐♾️",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/36455065/"
+ },
+ {
+  "title": "Burmese Days",
+  "author": "George Orwell",
+  "date": "2026-09-22",
+  "rating": 5,
+  "note": "补",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/3014165/"
+ },
+ {
+  "title": "向加泰罗尼亚致敬",
+  "author": "[英] 乔治·奥威尔",
+  "date": "2026-09-22",
+  "rating": 5,
+  "note": "补",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1754836/"
+ },
+ {
+  "title": "布鲁克林",
+  "author": "[爱尔兰] 科尔姆·托宾",
+  "date": "2026-09-19",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35606536/"
+ },
+ {
+  "title": "滚动的车轮 : 跟着卡车司机行中国",
+  "author": "黄子懿、驳静、张从志 等",
+  "date": "2026-09-17",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/38219563/"
+ },
+ {
+  "title": "On the Advantage and Disadvantage of History for Life",
+  "author": "Friedrich Nietzsche",
+  "date": "2026-08-31",
+  "rating": 4,
+  "note": "“There is an objective truth called science, which is ethically neutral; but there is also a subjective truth which is ethically pertinent. This objective truth which is ethically neutral is in itself deadening; subjective truth is a project, a free project of a man committed to that project…”",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1461672/"
+ },
+ {
+  "title": "自然权利与历史",
+  "author": "[美]列奥·施特劳斯、[美国] 列奥·施特劳斯",
+  "date": "2026-08-31",
+  "rating": 5,
+  "note": "What is natural right through Positivism and Historicism? Leo Strauss argues i) through the lens of classics (Aristotle, Plato), ii) through the modern doctrine, and notion of self preservation, and iii) through the notion of happiness, and the rejection from classics that happiness possessed a universal objective meaning.",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26874890/"
+ },
+ {
+  "title": "Discipline & Punish : The Birth of the Prison",
+  "author": "Michel Foucault",
+  "date": "2026-08-29",
+  "rating": 5,
+  "note": "伟大的著作，三周时间通读记录了无数小抄，我想，区区短评是概括不了的。说说纵观，你说本书是历史书？不是，是非虚构小说？也不是；福柯是如何把信息量爆炸的内容，有条有序的整理成论点并举例？我未来一定会模仿福柯的写作手法。最让我意外的是181页福柯提到的reward和teacher student model。当然，次模型非同我工作中的模型，但是相当前沿了。10/10",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1417641/"
+ },
+ {
+  "title": "逻辑哲学论",
+  "author": "[奥] 维特根斯坦",
+  "date": "2026-08-27",
+  "rating": 5,
+  "note": "其实从某种程度受《追忆》七部曲和叔本华《七重根》的影响，我一直很相信因果律，甚至罕见的知行合一用于实践，比如在跳槽面试和离职的具像化。刚开始读的时候一度很难在脑海构思清楚维式的逻辑链，所以维式认为合理的proposition必须同时存在正反例，并可以用science证明？；但是抛开这一点不谈，特别欣赏维式对语言和音乐的对比！解析的太棒了，收录在我对结构主义的词典了！9/10",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1005354/"
+ },
+ {
+  "title": "关于马基雅维里的思考",
+  "author": "[美国]列奥·施特劳斯",
+  "date": "2026-08-25",
+  "rating": 5,
+  "note": "写得太好了，论点文笔一气呵成，我的评价是西方古典史的阿伦特！三年前读过Machiavelli，对君主论一直停留在意大利版的孙子兵法的刻板印象，甚至认为君主论提出的治国理早已过时。不错，从施特劳斯的论点出发，君主论早已过时，因为它成功的改变了意大利半岛的政治格局。施特劳斯论，波斯帝国极难被攻陷，但容易占领，而意大利是另一个极端，因为各个城邦的君主相互勾结外来势力，已抗衡教皇与得势的君主。其实施特劳斯写这本书的时候，意大利已经统一了，而Machiavelli的预言也在百年后得到了证实: All armed prophets succeeds, all unarmed prophets fails，意大利的统一，其实也是一战二战时代的滚滚车流的产物。我对施特劳斯五体投地！9.5/10",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26702897/"
+ },
+ {
+  "title": "教育家叔本华",
+  "author": "[德国] 弗里德里希·尼采",
+  "date": "2026-08-25",
+  "rating": 4,
+  "note": "大二的德国政治史老师是我的伯乐，但是他极其讨厌尼采，极其思想衍生出的纳粹主义，所以从某种程度我也一直很难接受作者，海德格尔也不例外。四年过去了，这种厌恶感正在改善，或许从这本书开始。我观察到尼采的文字甚至比叔本华还易读，但也意味着解读它的方式有多样化，所以读者从尼采的文字自定义的解读更为重要。7.5/10",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26727149/"
+ },
+ {
+  "title": "The Burnout Society",
+  "author": "Byung-Chul Han",
+  "date": "2026-08-08",
+  "rating": 4,
+  "note": "In lieu of the Foucauldian analysis premised on obedient subjects, and in conjunction with othering criminals and madmen, Han argues humanity’s transitioning into an “achievement society” post-Foucault, with a pressured connotation. 9/10",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26691310/"
+ },
+ {
+  "title": "自深深处",
+  "author": "[英国] 奥斯卡·王尔德",
+  "date": "2026-08-02",
+  "rating": 4,
+  "note": "合上最后一页最真实的感受是说不出感言的语无伦次，其次是感叹如果署名被遮住，我会认为作者有精神分裂，再其次是感叹神圣如王尔德般的作家，在现实世界也是位凡人 8/10",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/3014444/"
+ },
+ {
+  "title": "莱博维茨的赞歌",
+  "author": "[美] 小沃尔特·M.米勒",
+  "date": "2026-07-31",
+  "rating": 3,
+  "note": "补",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/36168149/"
+ },
+ {
+  "title": "One Hundred Years of Solitude",
+  "author": "Gabriel Garcia Marquez",
+  "date": "2026-07-31",
+  "rating": 5,
+  "note": "补 我直至生命的尽头我想也不会忘记上校在革命军枪口下缓缓闭上眼睛的画面，发生在马孔多的一代代故事线像神话，像童谣，像巫术魔法，忽然让我想起《拉丁美洲被切开的血管》。我对拉美文学的历史才刚刚开启 10/10",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1865170/"
+ },
+ {
+  "title": "窄门",
+  "author": "[法] 安德烈·纪德",
+  "date": "2026-07-31",
+  "rating": 4,
+  "note": "窄门的隐喻：你犹犹豫豫的又偶尔坚定的又冥冥之中自有天意地走在了现在这条路上，没有婚姻没有成立家庭没有孩子，崇尚自由浪漫喜欢无拘无束的广阔天地。不知道这是不是窄门，如果是，也是一种注定，因为你终究活成了自己想象中的样子。 8.5/10",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/30331835/"
+ },
+ {
+  "title": "少年维特的烦恼",
+  "author": "[德] 歌德",
+  "date": "2026-07-31",
+  "rating": 4,
+  "note": "8.5/10 补",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/34886656/"
+ },
+ {
+  "title": "白夜",
+  "author": "[俄] 陀思妥耶夫斯基",
+  "date": "2026-07-24",
+  "rating": 5,
+  "note": "联想到余华的《第七天》，都是虚幻与现实世界的颠倒和幻想；前四天埋藏了大量的感官细节，读到最后一章，我停顿了一次又一次，又退回前页细细咀嚼。我的天呐，娜斯简卡…. “那是足足一分钟的欣悦啊！这难道还不够一个人受用一辈子吗” 对虚构小说我从未有如此的意难平，可能读者都有心里自定义的娜斯简卡吧。或许有一天我也会模仿《白夜》",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/25887921/"
+ },
+ {
+  "title": "心灵生活",
+  "author": "[美]汉娜·阿伦特",
+  "date": "2026-07-11",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/36959469/"
+ },
+ {
+  "title": "过于喧嚣的孤独",
+  "author": "[捷克] 博胡米尔·赫拉巴尔",
+  "date": "2026-06-06",
+  "rating": 4,
+  "note": "我记得我曾经记录过，唐诺老师是平行世界的我，因为我们阅读习惯之相似，阅读量之重合，甚至读书藏书的终极理想之同。赫拉巴尔给我一种幻觉，他是平行世界不同名族的我。他一个是爱书成瘾之人，而对我而言一天中阅读的一小时是我一天最大的期待。但我深感从未对温饱有过担忧，我站在父母的肩膀眺望世界与文明，而赫拉巴尔居然从捷克街头的废品堆收集阅读材料。我最近也在思考什么是灵魂伴侣。很多人会起哄，但仔细一想，能从对方的眼中看到相同的世界该有多美好",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/6781794/"
+ },
+ {
+  "title": "倦怠社會",
+  "author": "韓炳哲、韩炳哲",
+  "date": "2026-06-06",
+  "rating": 4,
+  "note": "我观察到在这个时代，大部分职场人明确的区分ta的工作与生活，即工作是维持薪水，仅此。在这里我们达成一致，应该也能理解为何厌烦内卷。少数人还在追求儿时的那些梦想，或者收“存在”的影响不甘被同化。所以我们今天走出了一个世纪前福柯提出的规训社会吗？在AI native大环境下职场环境会如何变化？希望若干年后我可以更完整的记录下来",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26337446/"
+ },
+ {
+  "title": "彼得堡故事",
+  "author": "[俄] 果戈理",
+  "date": "2026-06-06",
+  "rating": 5,
+  "note": "很喜欢写实主义的小说集，我可以从果戈理的叙述看到19世纪圣彼得堡当下的社会制度，小人物最初的梦想至毁灭。感谢果戈理的写作，记录了无数当代人默默无闻的故事",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/35773569/"
+ },
+ {
+  "title": "忧郁的热带",
+  "author": "[法] 克洛德·列维-斯特劳斯",
+  "date": "2026-05-28",
+  "rating": 4,
+  "note": "翻烂了，实在没读懂施特劳斯想表达什么，应该是我的经历还不够丰富，或者再有空用法语读一次",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/4131380/"
+ },
+ {
   "title": "不存在的骑士",
   "author": "[意] 伊塔洛·卡尔维诺",
   "date": "2026-05-10",
@@ -8,6 +438,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/34661992/"
+ },
+ {
+  "title": "我曾侍候过英国国王",
+  "author": "[捷克]博胡米尔·赫拉巴尔",
+  "date": "2026-05-10",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/30334633/"
  },
  {
   "title": "喧哗与骚动",
@@ -41,7 +481,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "群魔",
-  "author": "[俄罗斯] 陀思妥耶夫斯基",
+  "author": "[俄] 陀思妥耶夫斯基",
   "date": "2026-04-13",
   "rating": 5,
   "note": "两年前读柏林的《俄国思想家》，内心毫无波澜，当时也没想过为什么。最近读利维斯的《伟大的传统》，反应完全不同——读得很兴奋，也有表达的冲动。后来想明白了: 利维斯推崇为典范的英国作家我高中就读过，心里有底，自然有话想说；而柏林笔下的五位俄国思想家，我一个都没接触过，读柏林纯粹是因为喜欢《浪漫主义的起源》，想顺着继续读下去。最近在读《群魔》，体验很吃力，但好在给了我当头一棒——我一直以为自己对西哲了解得够多了，读完才发现还差得远。",
@@ -51,7 +491,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "阿莱夫",
-  "author": "[阿根廷] 豪·路·博尔赫斯",
+  "author": "[阿根廷] 豪尔赫·路易斯·博尔赫斯",
   "date": "2026-04-06",
   "rating": 5,
   "note": "又是一本让我联想到海德格尔和萨特思想的书！书中对永生的假想和怀疑和我初期的一致，我第一次有深刻的恐慌是我的十岁生日：吹完蜡烛夜幕降临，躺在自己床上的我嚎啕大哭，父母闻讯赶来听闻我对死亡的恐惧后只是爆发出哈哈大笑。但他们不懂十岁的我：“我还有80年就要死了！”我的情绪里带着一种荒唐的假想，奔溃的大哭，然后才是淡淡的无奈。这个无奈是父母无法共鸣的无奈，还有我无法改变结果的无奈。谢谢你懂我，博尔赫斯！",
@@ -68,6 +508,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/4635258/"
+ },
+ {
+  "title": "Toward the Critique of Violence : A Critical Edition",
+  "author": "Walter Benjamin、Peter Fenves (ed.)、Julia Ng (ed.)、[德国] 瓦尔特·本雅明",
+  "date": "2026-04-06",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35271702/"
  },
  {
   "title": "论老年 论友谊 论责任",
@@ -101,7 +551,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "伟大的传统",
-  "author": "F.R.利维斯",
+  "author": "F.R.利维斯、F·R·利维斯",
   "date": "2026-02-06",
   "rating": 5,
   "note": "最打动我的，是他论要下判断就先把作家真正读完的标准：如果我没有认真读过一作家的主要作品，不轻易说“我无感”可很多朋友谈海明威，只是拿着《老人与海》的刻板就下结论。我更愿意把书看作作家的物质遗产，而人与作家的第一次相遇，很难做到罗兰巴特说的那种“结构契合” 但我很难接受利维斯那套“封神榜”。就我自己的阅读经验，我就是不喜欢George Elliot这些他奉为典范的人，我看到的是高度熟练却略显漫无目的的文学系写作，是Realism的一种美学练习。相比，狄更斯在《双城记》《雾都孤儿》我能透过那些人物和情节，看到当代人的生活世界 所以我和利维斯的分歧在于什么是传统。对他来说，传统是少数作家身上一种道德判断力和审美严格。对我来说，传统是那些真正帮我理解“别人怎样活过、世界曾经怎样被感受过”的作品。",
@@ -150,6 +600,26 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/35574974/"
  },
  {
+  "title": "疯癫与文明 : 理性时代的疯癫史（修订译本）",
+  "author": "[法] 米歇尔·福柯",
+  "date": "2025-12-23",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/37077714/"
+ },
+ {
+  "title": "‘The “Scandal” of Marxism’ and Other Writings on Politics : Essays and Interviews, Volume 2",
+  "author": "Roland Barthes",
+  "date": "2025-12-21",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/36969225/"
+ },
+ {
   "title": "恋人絮语",
   "author": "[法] 罗兰·巴特",
   "date": "2025-12-20",
@@ -161,7 +631,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "流俗地",
-  "author": "【马来西亚】黎紫书",
+  "author": "[马来西亚] 黎紫书",
   "date": "2025-12-19",
   "rating": 4,
   "note": "好像《浪的景观》的阅读体验，或许有朝一日在东南亚生活才能真正理解吧",
@@ -200,6 +670,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/36317738/"
  },
  {
+  "title": "形而上学导论",
+  "author": "[德]海德格尔",
+  "date": "2025-12-11",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1439792/"
+ },
+ {
   "title": "死于威尼斯",
   "author": "[德] 托马斯·曼",
   "date": "2025-12-10",
@@ -208,6 +688,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/4621099/"
+ },
+ {
+  "title": "浮士德博士 : 一位朋友讲述的德国作曲家阿德里安·莱韦屈恩的生平",
+  "author": "[德] 托马斯·曼",
+  "date": "2025-12-10",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/10473352/"
  },
  {
   "title": "The Present Age : On the Death of Rebellion",
@@ -221,13 +711,23 @@ window.BOOKS_DATA = [
  },
  {
   "title": "恐惧和战栗 : 企鹅口袋书系列·伟大的思想",
-  "author": "索伦·克尔凯郭尔",
+  "author": "[丹]索伦·克尔凯郭尔",
   "date": "2025-12-07",
   "rating": 5,
   "note": "Infinite Resignation与Knight of Faith：前者像苏格拉底通过怀疑和禁欲把自己安置在纯粹的无限中，后者在完成舍弃后在外表与普通人无异，却在内心把有限的世俗，上帝与教宗紧密结合。应用奥古斯丁的概念，在“诸神之法”与“城邦之法”之间做抉择，是在伦理领域的冲突与取舍，而主人公的处境则是通过“悬置伦理”，面对一种他人无法共鸣/理解，只存在于他与神之间的命令。在这种不可传达性，kierkegaard论个人伦理成为比普通更高的存在…",
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/26369205/"
+ },
+ {
+  "title": "On Civil Disobedience : 论公民的不服从",
+  "author": "Henry David Thoreau、Hannah Arendt",
+  "date": "2025-12-06",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/37244199/"
  },
  {
   "title": "爱与圣奥古斯丁",
@@ -278,6 +778,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/4113511/"
+ },
+ {
+  "title": "Critique of Judgment",
+  "author": "Immanuel Kant、Werner S. Pluhar、Werner S. Pluhar",
+  "date": "2025-11-27",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1470092/"
  },
  {
   "title": "世上为什么要有图书馆",
@@ -341,7 +851,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "摩托日记 : 拉丁美洲游记",
-  "author": "(古巴)埃内斯托·切·格瓦拉",
+  "author": "[古巴] 埃内斯托·切·格瓦拉",
   "date": "2025-11-18",
   "rating": 5,
   "note": "我的启蒙读物",
@@ -360,6 +870,26 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/36344580/"
  },
  {
+  "title": "存在与虚无",
+  "author": "让·保罗·萨特",
+  "date": "2025-11-06",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26107897/"
+ },
+ {
+  "title": "上帝掷骰子吗 : 量子物理史话",
+  "author": "曹天元",
+  "date": "2025-11-06",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1467022/"
+ },
+ {
   "title": "沙丘2 : 沙丘救世主",
   "author": "[美] 弗兰克·赫伯特",
   "date": "2025-11-06",
@@ -368,6 +898,36 @@ window.BOOKS_DATA = [
   "favorite": false,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/27098887/"
+ },
+ {
+  "title": "Discourses",
+  "author": "Machiavelli",
+  "date": "2025-11-06",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2561850/"
+ },
+ {
+  "title": "Middlemarch",
+  "author": "George Eliot",
+  "date": "2025-11-06",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1499030/"
+ },
+ {
+  "title": "太白金星有点烦",
+  "author": "马伯庸",
+  "date": "2025-11-06",
+  "rating": 2,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/36328704/"
  },
  {
   "title": "Les Jeux Sont Faits (French Edition)",
@@ -420,6 +980,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/25767798/"
  },
  {
+  "title": "故事新编",
+  "author": "鲁迅",
+  "date": "2025-11-05",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2046909/"
+ },
+ {
   "title": "作为意志和表象的世界",
   "author": "[德] 叔本华",
   "date": "2025-11-01",
@@ -448,6 +1018,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/10779650/"
+ },
+ {
+  "title": "食南之徒",
+  "author": "马伯庸",
+  "date": "2025-10-17",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/36710597/"
  },
  {
   "title": "比山更高 : 自由攀登者的悲情与荣耀",
@@ -490,6 +1070,26 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/1213546/"
  },
  {
+  "title": "撒旦探戈",
+  "author": "克拉斯诺霍尔卡伊·拉斯洛",
+  "date": "2025-10-12",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26394865/"
+ },
+ {
+  "title": "带上她的眼睛 : 刘慈欣科幻短篇小说集Ⅰ",
+  "author": "刘慈欣",
+  "date": "2025-07-21",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26423329/"
+ },
+ {
   "title": "泥潭",
   "author": "刘楚昕",
   "date": "2025-07-16",
@@ -498,6 +1098,26 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/37386531/"
+ },
+ {
+  "title": "Fear and Trembling and The Sickness Unto Death",
+  "author": "Søren Kierkegaard",
+  "date": "2025-07-12",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/20486053/"
+ },
+ {
+  "title": "灵隐",
+  "author": "葛亮",
+  "date": "2025-07-12",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/36982815/"
  },
  {
   "title": "双重赔偿",
@@ -520,6 +1140,46 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/3562438/"
  },
  {
+  "title": "金阁寺",
+  "author": "[日] 三岛由纪夫",
+  "date": "2025-05-11",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3391248/"
+ },
+ {
+  "title": "五号屠场",
+  "author": "[美] 库尔特·冯内古特",
+  "date": "2025-05-11",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35815592/"
+ },
+ {
+  "title": "清洁女工手册",
+  "author": "[美]露西亚·伯林",
+  "date": "2025-05-11",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35519947/"
+ },
+ {
+  "title": "夏洛的网",
+  "author": "[美] E·B·怀特",
+  "date": "2025-05-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26278316/"
+ },
+ {
   "title": "查令十字街84号",
   "author": "[美] 海莲·汉芙",
   "date": "2025-05-11",
@@ -540,6 +1200,26 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/6969097/"
  },
  {
+  "title": "时代的精神状况",
+  "author": "[德] 卡尔·雅斯贝斯",
+  "date": "2025-05-11",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/23774527/"
+ },
+ {
+  "title": "闪灵",
+  "author": "[美] 斯蒂芬·金",
+  "date": "2025-05-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/27063784/"
+ },
+ {
   "title": "精英的傲慢 : 好的社会该如何定义成功？",
   "author": "[美]迈克尔·桑德尔",
   "date": "2025-05-11",
@@ -548,6 +1228,26 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/35586814/"
+ },
+ {
+  "title": "寻羊冒险记",
+  "author": "[日] 村上春树",
+  "date": "2025-05-11",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/36531287/"
+ },
+ {
+  "title": "Language, Truth and Logic",
+  "author": "A.J. Ayer",
+  "date": "2025-03-21",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/4132457/"
  },
  {
   "title": "百年孤独",
@@ -591,7 +1291,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "包法利夫人",
-  "author": "福楼拜",
+  "author": "[法] 福楼拜",
   "date": "2025-02-21",
   "rating": 5,
   "note": "天呐，其实从书名就含有福楼拜的伏笔：包法利夫人归根结底在社会上终究包法利的附庸品",
@@ -630,6 +1330,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/36699839/"
  },
  {
+  "title": "飞毡",
+  "author": "西西",
+  "date": "2024-12-25",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35660133/"
+ },
+ {
   "title": "上帝之城 : 驳异教徒",
   "author": "[古罗马] 奥古斯丁",
   "date": "2024-12-22",
@@ -638,6 +1348,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/35221707/"
+ },
+ {
+  "title": "一生里的某一刻",
+  "author": "张春",
+  "date": "2024-12-22",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26272073/"
  },
  {
   "title": "我所理解的生活",
@@ -690,6 +1410,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/36754484/"
  },
  {
+  "title": "带一本书去巴黎",
+  "author": "林达",
+  "date": "2024-11-30",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1001885/"
+ },
+ {
   "title": "小团圆",
   "author": "张爱玲",
   "date": "2024-11-29",
@@ -710,6 +1440,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/36462704/"
  },
  {
+  "title": "Educated : A Memoir",
+  "author": "Tara Westover",
+  "date": "2024-11-26",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/30175475/"
+ },
+ {
   "title": "深山",
   "author": "吕新",
   "date": "2024-11-20",
@@ -720,6 +1460,36 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/36926663/"
  },
  {
+  "title": "美国的反智传统",
+  "author": "[美] 理查德·霍夫施塔特",
+  "date": "2024-11-20",
+  "rating": 2,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35546491/"
+ },
+ {
+  "title": "寒夜",
+  "author": "巴金",
+  "date": "2024-11-20",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35097085/"
+ },
+ {
+  "title": "乡村教师 : 刘慈欣科幻自选集",
+  "author": "刘慈欣",
+  "date": "2024-11-20",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/10767124/"
+ },
+ {
   "title": "我的帝王生涯",
   "author": "苏童",
   "date": "2024-10-28",
@@ -728,6 +1498,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/1456183/"
+ },
+ {
+  "title": "Across the River and into the Trees",
+  "author": "Hemingway, Ernest",
+  "date": "2024-10-24",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1573999/"
  },
  {
   "title": "喧哗与骚动 : A Novel",
@@ -741,7 +1521,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "美丽新世界",
-  "author": "【英】奥尔德斯·赫胥黎",
+  "author": "[英] 阿道司·赫胥黎",
   "date": "2024-10-20",
   "rating": 5,
   "note": "读着赫胥黎笔下福特纪年的人类秩序，我又不得不思考，赫胥黎本人不就是他笔下的alpha人类吗？美丽新世界和1984最大的反差可能是，前者描述的人类新纪元表面其实是美好和平的，而后者的世界是痛苦与镇压。人类社会在千秋万载后会效仿《美丽新世界》还是《1984》？",
@@ -771,13 +1551,113 @@ window.BOOKS_DATA = [
  },
  {
   "title": "论爱与死亡",
-  "author": "沈锡良",
+  "author": "[德] 帕特里克·聚斯金德",
   "date": "2024-10-11",
   "rating": 5,
   "note": "我太缺乏对希腊神话的knowledge了！",
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/34863425/"
+ },
+ {
+  "title": "存在与时间 : 中文修订第2版",
+  "author": "[德]马丁·海德格尔",
+  "date": "2024-10-08",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26913521/"
+ },
+ {
+  "title": "声誉 : 我有关声誉、财富和权势的简单思索",
+  "author": "唐诺",
+  "date": "2024-10-08",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35058696/"
+ },
+ {
+  "title": "安静·肥满",
+  "author": "卢慧心",
+  "date": "2024-10-08",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/37030133/"
+ },
+ {
+  "title": "给青年的十二封信",
+  "author": "朱光潜",
+  "date": "2024-09-27",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26838444/"
+ },
+ {
+  "title": "天鹅旅馆",
+  "author": "张悦然",
+  "date": "2024-09-26",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/36977541/"
+ },
+ {
+  "title": "纽约三部曲",
+  "author": "[美] 保罗·奥斯特",
+  "date": "2024-07-31",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/30397714/"
+ },
+ {
+  "title": "边城",
+  "author": "沈从文",
+  "date": "2024-07-29",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1057244/"
+ },
+ {
+  "title": "夜间故事 : 苏童自选短篇小说集",
+  "author": "苏童",
+  "date": "2024-06-23",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/30297183/"
+ },
+ {
+  "title": "斯泰尔斯庄园奇案",
+  "author": "[英] 阿加莎·克里斯蒂",
+  "date": "2024-06-23",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/21692860/"
+ },
+ {
+  "title": "易碎品",
+  "author": "何袜皮",
+  "date": "2024-06-23",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/36495365/"
  },
  {
   "title": "变形记",
@@ -801,7 +1681,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "Meditations",
-  "author": "Marcus Aurelius, Emperor of Rome",
+  "author": "Marcus Aurelius, Emperor of Rome/ Hammond, Martin (TRN)/ Clay, Diskin (INT)",
   "date": "2024-05-10",
   "rating": 5,
   "note": "知行合一真的很难，读完沉思录，本人早上还是没有动力起床",
@@ -850,6 +1730,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/25806175/"
  },
  {
+  "title": "不要温顺地走进那个良宵 : 狄兰·托马斯诗选",
+  "author": "[英] 狄兰·托马斯",
+  "date": "2024-03-15",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26352279/"
+ },
+ {
   "title": "The Goddess of Gumbo",
   "author": "Hamilton, Kendra",
   "date": "2024-03-11",
@@ -858,6 +1748,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/10241392/"
+ },
+ {
+  "title": "The River Between",
+  "author": "Ngugi wa Thiong'o",
+  "date": "2024-03-10",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26641663/"
  },
  {
   "title": "City of God",
@@ -931,7 +1831,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "Deaths and Entrances",
-  "author": "Dylan Thomas",
+  "author": "Dylan Thomas、狄兰·托马斯",
   "date": "2024-02-15",
   "rating": 5,
   "note": "Fern Hill; a divine creator vs losing immortality, immortal child fading away and swallowed by shadow of death,",
@@ -1000,6 +1900,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/6067025/"
  },
  {
+  "title": "Steep Trails",
+  "author": "Muir, John",
+  "date": "2024-01-29",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/14312365/"
+ },
+ {
   "title": "Popular Culture in the Age of White Flight : Fear and Fantasy in Suburban Los Angeles",
   "author": "Eric Avila",
   "date": "2024-01-25",
@@ -1008,6 +1918,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/2447794/"
+ },
+ {
+  "title": "Occupying Power : Sex Workers and Servicemen in Postwar Japan",
+  "author": "Sarah Kovner",
+  "date": "2024-01-25",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/19921408/"
  },
  {
   "title": "Hirohito and the Making of Modern Japan",
@@ -1030,13 +1950,43 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/2043975/"
  },
  {
+  "title": "Desert Solitaire",
+  "author": "Edward Abbey",
+  "date": "2024-01-21",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2789319/"
+ },
+ {
+  "title": "I Wandered Lonely as a Cloud : Classic Poetry for Modern Children)",
+  "author": "William Wordsworth",
+  "date": "2024-01-21",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2376712/"
+ },
+ {
+  "title": "The Grasmere Journals",
+  "author": "Dorothy Wordsworth",
+  "date": "2024-01-21",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/27064550/"
+ },
+ {
   "title": "The Rime of the Ancient Mariner",
   "author": "Samuel Taylor Coleridge",
   "date": "2024-01-21",
   "rating": 5,
-  "note": "Sublime and the Beaty",
+  "note": "",
   "favorite": true,
-  "hasNote": true,
+  "hasNote": false,
   "douban": "https://book.douban.com/subject/3763111/"
  },
  {
@@ -1060,6 +2010,36 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/36384601/"
  },
  {
+  "title": "To Rise in Darkness",
+  "author": "Gould, Jeffrey L.",
+  "date": "2023-12-01",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/4393631/"
+ },
+ {
+  "title": "Globalization and Cuba-U.S. conflict",
+  "author": "Graciela Chailloux",
+  "date": "2023-12-01",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3142425/"
+ },
+ {
+  "title": "Paradiso",
+  "author": "Dante Alighieri",
+  "date": "2023-11-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1118766/"
+ },
+ {
   "title": "Capital : Critique of Political Economy v. 1",
   "author": "Karl Marx",
   "date": "2023-11-28",
@@ -1070,6 +2050,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/1982532/"
  },
  {
+  "title": "Time, Labor, and Social Domination : A Reinterpretation of Marx's Critical Theory",
+  "author": "Moishe Postone",
+  "date": "2023-11-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2896222/"
+ },
+ {
   "title": "Bankers and Empire : How Wall Street Colonized the Caribbean",
   "author": "Peter James Hudson",
   "date": "2023-11-10",
@@ -1078,6 +2068,76 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/30320676/"
+ },
+ {
+  "title": "Biography of Mahommah Gardo Baquaqua",
+  "author": "",
+  "date": "2023-11-03",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/32684900/"
+ },
+ {
+  "title": "Myths of Harmony",
+  "author": "Lasso, Marixa",
+  "date": "2023-11-03",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2425053/"
+ },
+ {
+  "title": "Subverting Colonial Authority",
+  "author": "Serulnikov, Sergio",
+  "date": "2023-11-03",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/12448312/"
+ },
+ {
+  "title": "The Colonial Heritage of Latin America",
+  "author": "Stein, Stanley J.",
+  "date": "2023-11-03",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2440623/"
+ },
+ {
+  "title": "Puerto Rico's Revolt for Independence El Grito De Lares",
+  "author": "Wagenheim, Olga Jimenez de",
+  "date": "2023-11-03",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/17600517/"
+ },
+ {
+  "title": "Insurgent Cuba : Race, Nation, and Revolution, 1868-1898",
+  "author": "Ada Ferrer",
+  "date": "2023-11-03",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2428151/"
+ },
+ {
+  "title": "How Europe Underdeveloped Africa",
+  "author": "Walter Rodney",
+  "date": "2023-10-18",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1738681/"
  },
  {
   "title": "Peru's Indian Peoples and the Challenge of Spanish Conquest Huamanga to 1640",
@@ -1118,6 +2178,36 @@ window.BOOKS_DATA = [
   "favorite": false,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/1849511/"
+ },
+ {
+  "title": "Black Marxism : The Making of the Black Radical Tradition",
+  "author": "Cedric J. Robinson",
+  "date": "2023-10-04",
+  "rating": 4,
+  "note": "Argued that racism was not born out of colonialism but within internal labor relations of feudal Europe. Racial capitalism as an Indra emerged within consciousness of English workers with the rise of capitalism",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/2909891/"
+ },
+ {
+  "title": "Proletarian Nights : The Workers' Dream in Nineteenth-Century France (Second Edition)",
+  "author": "Jacques Rancière",
+  "date": "2023-10-01",
+  "rating": 4,
+  "note": "A narrative is not a simple relating of facts. It’s a way of constructing or of deconstructing a world of experience. The inequality of intelligence remains the most untimely of thoughts it is possible to nourish about the social order.",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/6839178/"
+ },
+ {
+  "title": "时间的秩序",
+  "author": "[意] 卡洛·罗韦利",
+  "date": "2023-09-27",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/33424487/"
  },
  {
   "title": "The Inferno",
@@ -1200,6 +2290,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/35678328/"
  },
  {
+  "title": "罗生门 : 芥川龙之介短篇小说选",
+  "author": "[日] 芥川龙之介",
+  "date": "2023-09-09",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26627837/"
+ },
+ {
   "title": "The Wretched of the Earth",
   "author": "Frantz Fanon",
   "date": "2023-09-06",
@@ -1248,6 +2348,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/26883421/"
+ },
+ {
+  "title": "University of Chicago Readings in Western Civilization, Volume 9 : Twentieth-Century Europe",
+  "author": "Boyer, John W./ Kirshner, Julius",
+  "date": "2023-08-26",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2443149/"
  },
  {
   "title": "Postwar : A History of Europe Since 1945",
@@ -1350,6 +2460,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/25756562/"
  },
  {
+  "title": "Far from Shore",
+  "author": "Major, Kevin",
+  "date": "2023-07-03",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/7092328/"
+ },
+ {
   "title": "They Say/ I Say... : The Moves That Matter in Academic Writing",
   "author": "Gerald Graff、Kathy Birkenstein",
   "date": "2023-07-01",
@@ -1358,6 +2478,26 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/2225211/"
+ },
+ {
+  "title": "Book of Rhymes : The Poetics of Hip Hop",
+  "author": "Adam Bradley",
+  "date": "2023-07-01",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3681708/"
+ },
+ {
+  "title": "发达资本主义时代的抒情诗人",
+  "author": "(德) 本雅明",
+  "date": "2023-06-29",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/25935957/"
  },
  {
   "title": "查拉图斯特拉如是说 : 详注本",
@@ -1401,7 +2541,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "小王子",
-  "author": "[法国] 安东尼·德·圣-埃克苏佩里",
+  "author": "[法] 安东尼·德·圣-埃克苏佩里",
   "date": "2023-06-28",
   "rating": 5,
   "note": "补",
@@ -1411,13 +2551,33 @@ window.BOOKS_DATA = [
  },
  {
   "title": "哈利·波特",
-  "author": "J.K.罗琳 (J.K.Rowling)",
+  "author": "[英] J·K·罗琳",
   "date": "2023-06-28",
   "rating": 5,
   "note": "补",
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/24531956/"
+ },
+ {
+  "title": "三体2 : 黑暗森林",
+  "author": "刘慈欣",
+  "date": "2023-06-24",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26427703/"
+ },
+ {
+  "title": "台北人",
+  "author": "白先勇",
+  "date": "2023-06-22",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/5337248/"
  },
  {
   "title": "The Storm Before the Storm : The Beginning of the End of the Roman Republic",
@@ -1440,6 +2600,46 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/11405889/"
  },
  {
+  "title": "Modern Italy : A Very Short Introduction",
+  "author": "Anna Cento Bull",
+  "date": "2023-06-02",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26870699/"
+ },
+ {
+  "title": "A History of Contemporary Italy : Society and Politics, 1943-1988",
+  "author": "Ginsborg, Paul",
+  "date": "2023-06-02",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2454250/"
+ },
+ {
+  "title": "Garlic and Oil : Food and Politics in Italy",
+  "author": "Carol F. Helstosky",
+  "date": "2023-05-19",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2905050/"
+ },
+ {
+  "title": "Pizza : A Global History",
+  "author": "Carol F. Helstosky",
+  "date": "2023-05-19",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3312041/"
+ },
+ {
   "title": "黄金时代",
   "author": "王小波",
   "date": "2023-05-13",
@@ -1448,6 +2648,56 @@ window.BOOKS_DATA = [
   "favorite": false,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/1883992/"
+ },
+ {
+  "title": "Italy",
+  "author": "Di Scala, Spencer M.、Spencer M·DiScala、Spencer M·Di Scala",
+  "date": "2023-05-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2450926/"
+ },
+ {
+  "title": "Renewing Italian Socialism : Nenni to Craxi",
+  "author": "Spencer M. Di Scala、Spencer M·DiScala、Spencer M·Di Scala",
+  "date": "2023-05-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/11740700/"
+ },
+ {
+  "title": "Ordinary Violence in Mussolini's Italy",
+  "author": "Ebner, Michael R.",
+  "date": "2023-05-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/12043201/"
+ },
+ {
+  "title": "The Fascist Revolution in Italy",
+  "author": "Stone, Marla",
+  "date": "2023-05-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/11911492/"
+ },
+ {
+  "title": "Fascist Spectacle : The Aesthetics of Power in Mussolini's Italy (Studies on the History of Society and Culture)",
+  "author": "Simonetta Falasca-Zamponi",
+  "date": "2023-05-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2452891/"
  },
  {
   "title": "重读 : 在咖啡馆遇见14个作家",
@@ -1480,6 +2730,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/3242092/"
  },
  {
+  "title": "女黑侠木兰花系列",
+  "author": "倪匡",
+  "date": "2023-04-16",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3431718/"
+ },
+ {
   "title": "我与地坛",
   "author": "史铁生",
   "date": "2023-04-14",
@@ -1488,6 +2748,26 @@ window.BOOKS_DATA = [
   "favorite": false,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/5910656/"
+ },
+ {
+  "title": "Aus Goethes Italienischer Reise, Sketches of Travel in Italy ..",
+  "author": "von Goethe, Johann Wolfgang",
+  "date": "2023-04-10",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/14605048/"
+ },
+ {
+  "title": "Canti : The Poems of Leopardi",
+  "author": "Giacomo Leopardi",
+  "date": "2023-04-10",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/6715995/"
  },
  {
   "title": "浪的景观",
@@ -1508,6 +2788,26 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/1874411/"
+ },
+ {
+  "title": "Where the Birds Never Sing : The True Story of the 92nd Signal Battalion and the Liberation of Dachau",
+  "author": "Sacco, Jack",
+  "date": "2023-03-30",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2945214/"
+ },
+ {
+  "title": "If This Is a Man. Remembering Auschwitz. 3-in-1 Volume : Survival in Auschwitz; the Reawakening; Moments of Reprieve",
+  "author": "Primo Levi",
+  "date": "2023-03-30",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3328509/"
  },
  {
   "title": "Commandant of Auschwitz : The Autobiography of Rudolf Hoess",
@@ -1540,6 +2840,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/2124741/"
  },
  {
+  "title": "The Lesser Evil : The Diaries of Victor Klemperer 1945-1959",
+  "author": "Victor Klemperer",
+  "date": "2023-03-30",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35565281/"
+ },
+ {
   "title": "Homage to Catalonia",
   "author": "George Orwell",
   "date": "2023-03-28",
@@ -1548,6 +2858,46 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/1438725/"
+ },
+ {
+  "title": "From Hitler to Codreanu : The Ideology of Fascist Leaders",
+  "author": "Carlos Manuel Martins",
+  "date": "2023-03-28",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35246597/"
+ },
+ {
+  "title": "British Union of Fascists",
+  "author": "Miller, Frederic P.; Vandome, Agnes F.; McBrewster, John",
+  "date": "2023-03-28",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/19066599/"
+ },
+ {
+  "title": "Goebbels : A Biography",
+  "author": "Peter Longerich",
+  "date": "2023-03-28",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26053868/"
+ },
+ {
+  "title": "What We Demand from France",
+  "author": "Treitschke, Heinrich Von",
+  "date": "2023-03-28",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/5738186/"
  },
  {
   "title": "The Road to Wigan Pier",
@@ -1560,6 +2910,76 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/3547607/"
  },
  {
+  "title": "钢铁风暴",
+  "author": "[德国] 恩斯特·荣格尔",
+  "date": "2023-03-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/35228046/"
+ },
+ {
+  "title": "在大理石悬崖上",
+  "author": "恩斯特·容格尔",
+  "date": "2023-03-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/30260000/"
+ },
+ {
+  "title": "Richard Coudenhove-Kalergi : Umstrittener Visionär Europas",
+  "author": "Vanessa Conze",
+  "date": "2023-03-28",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26814520/"
+ },
+ {
+  "title": "纽伦堡之旅 : ·德国浪漫派最后一位骑士 ·倾慕东方，隐居乡野，歌吟大自然。 ·二战后，“黑塞热”先后席卷美国和日本，至今不衰。",
+  "author": "黑塞",
+  "date": "2023-03-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/30168654/"
+ },
+ {
+  "title": "大众的反叛",
+  "author": "奥尔特加•加塞特",
+  "date": "2023-03-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/34997235/"
+ },
+ {
+  "title": "Paul Valery : An Anthology",
+  "author": "Paul Valéry",
+  "date": "2023-03-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/4032378/"
+ },
+ {
+  "title": "文明及其不满",
+  "author": "[奥] 西格蒙德·弗洛伊德",
+  "date": "2023-03-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/34816984/"
+ },
+ {
   "title": "The Weimar Republic Sourcebook",
   "author": "Anton Kaes、Martin Jay、Edward Dimendberg",
   "date": "2023-03-28",
@@ -1568,6 +2988,26 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/2439566/"
+ },
+ {
+  "title": "Hanns Eisler Political Musician",
+  "author": "Albrecht Betz",
+  "date": "2023-03-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/4151932/"
+ },
+ {
+  "title": "Weimar Constitution",
+  "author": "Russell, Jesse; Cohn, Ronald;",
+  "date": "2023-03-28",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/20191720/"
  },
  {
   "title": "西方的没落 : The Decline of the West",
@@ -1580,6 +3020,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/1002582/"
  },
  {
+  "title": "The New Architecture and The Bauhaus",
+  "author": "Walter Gropius",
+  "date": "2023-03-28",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1790546/"
+ },
+ {
   "title": "Eine Nacht im November 1938 : Ein zeitgenössischer Bericht",
   "author": "Konrad Heiden",
   "date": "2023-03-27",
@@ -1588,6 +3038,36 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/25831601/"
+ },
+ {
+  "title": "Wrangell",
+  "author": "Demerjian, Bonnie",
+  "date": "2023-03-27",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/12308250/"
+ },
+ {
+  "title": "The Russian Revolution, 1917 : A Personal Record",
+  "author": "N.N. Sukhanov",
+  "date": "2023-03-27",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26718877/"
+ },
+ {
+  "title": "The Communist Manifesto / The April Theses",
+  "author": "[苏联] 列宁、[德国] 弗里德里希·恩格斯、[德] 卡尔·马克思",
+  "date": "2023-03-27",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/32797856/"
  },
  {
   "title": "Storm of Steel",
@@ -1600,6 +3080,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/1753314/"
  },
  {
+  "title": "Philipp Scheidemann : Gedachtnis Und Erinnerung",
+  "author": "Christian Gellinek",
+  "date": "2023-03-27",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/4322168/"
+ },
+ {
   "title": "The World of Yesterday",
   "author": "Stefan Zweig",
   "date": "2023-03-27",
@@ -1608,6 +3098,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/20545453/"
+ },
+ {
+  "title": "Social Darwinism in American Thought",
+  "author": "Richard Hofstadter",
+  "date": "2023-03-27",
+  "rating": null,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2442928/"
  },
  {
   "title": "Reflections on Violence",
@@ -1621,7 +3121,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "I Manifesti del Futurismo, Lanciati Da Marinetti",
-  "author": "Marinetti, Filippo Tommaso",
+  "author": "Marinetti, Filippo Tommaso、[意大利] 菲利波·托马索·马里内蒂",
   "date": "2023-03-27",
   "rating": 5,
   "note": "Warfare, struggle, violence = heroic features of the modern epoch; manifested principally in the arts (poetry, paintings, sculpting); become foundations of Italian fascism",
@@ -1630,14 +3130,34 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/14803566/"
  },
  {
+  "title": "Anarchism : A Collection of Revolutionary Writings",
+  "author": "Peter Kropotkin",
+  "date": "2023-03-27",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2131907/"
+ },
+ {
   "title": "What Is to Be Done? : Burning Questions of Our Movement",
-  "author": "V. I. Lenin",
+  "author": "V. I. Lenin、VI Lenin、V·I·Lenin",
   "date": "2023-03-27",
   "rating": 5,
   "note": "132| revolutionary socialism and its capacity to disrupt Europe…Lenin facilitated emergence of movements that threatened the traditional balance of power…Lenin championed the overthrow of existing poli/Econ systems…his ideology thrived among the discontent working class, marginalized by industrialization and urbanization…",
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/6044942/"
+ },
+ {
+  "title": "梦的解析 : 揭开人类心灵的奥秘",
+  "author": "[奥地利] 弗洛伊德",
+  "date": "2023-03-27",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1201821/"
  },
  {
   "title": "The Crowd : A Study of the Popular Mind",
@@ -1670,6 +3190,46 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/22714154/"
  },
  {
+  "title": "显微镜下的大明",
+  "author": "马伯庸",
+  "date": "2023-03-06",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/30414743/"
+ },
+ {
+  "title": "长安十二时辰 下",
+  "author": "马伯庸",
+  "date": "2023-03-06",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26899538/"
+ },
+ {
+  "title": "长安十二时辰 上",
+  "author": "马伯庸",
+  "date": "2023-03-06",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26899537/"
+ },
+ {
+  "title": "唐人街",
+  "author": "林语堂",
+  "date": "2023-02-26",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1195690/"
+ },
+ {
   "title": "长安的荔枝",
   "author": "马伯庸",
   "date": "2023-02-20",
@@ -1678,6 +3238,36 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/36104107/"
+ },
+ {
+  "title": "The Antichrist",
+  "author": "Friedrich Nietzsche",
+  "date": "2023-02-20",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3534596/"
+ },
+ {
+  "title": "The Will to Power",
+  "author": "[德国] 弗里德里希·尼采",
+  "date": "2023-02-20",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1753214/"
+ },
+ {
+  "title": "On the Genealogy of Morals/Ecce Homo",
+  "author": "Friedrich Nietzsche",
+  "date": "2023-02-20",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1382871/"
  },
  {
   "title": "Treitschke",
@@ -1690,6 +3280,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/20431078/"
  },
  {
+  "title": "Geneva Protocol",
+  "author": "Russell, Jesse; Cohn, Ronald;",
+  "date": "2023-01-22",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/20218284/"
+ },
+ {
   "title": "海浪",
   "author": "[英] 弗吉尼亚·伍尔夫",
   "date": "2022-12-27",
@@ -1700,8 +3300,38 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/10605850/"
  },
  {
+  "title": "西游记",
+  "author": "吴承恩",
+  "date": "2022-12-26",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1061803/"
+ },
+ {
+  "title": "活着",
+  "author": "余华",
+  "date": "2022-12-26",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/5350303/"
+ },
+ {
+  "title": "三国演义",
+  "author": "罗贯中",
+  "date": "2022-12-26",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1483894/"
+ },
+ {
   "title": "红楼梦",
-  "author": "[清] 曹雪芹 著、高鹗",
+  "author": "(清)曹雪芹、(清)无名氏",
   "date": "2022-12-26",
   "rating": 5,
   "note": "补）儿时最爱",
@@ -1718,6 +3348,26 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/2311363/"
+ },
+ {
+  "title": "Divided Houses : Religion and Gender in Modern France",
+  "author": "Caroline Ford",
+  "date": "2022-12-15",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/2424390/"
+ },
+ {
+  "title": "Creating the Nation in Provincial France : religion and political identity in Brittany",
+  "author": "Caroline Ford",
+  "date": "2022-12-15",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/25903710/"
  },
  {
   "title": "Massacre : The Life and Death of the Paris Commune",
@@ -1770,6 +3420,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/2061630/"
  },
  {
+  "title": "Dream Worlds : Mass Consumption in Late Nineteenth Century France",
+  "author": "Rosalind H. Williams",
+  "date": "2022-11-29",
+  "rating": 5,
+  "note": "概念读的云里雾里，但是文笔真的好美😭😭",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/3544024/"
+ },
+ {
   "title": "Orientalism",
   "author": "Edward W. Said",
   "date": "2022-11-27",
@@ -1780,6 +3440,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/1383414/"
  },
  {
+  "title": "Property Is Theft! : A Pierre-Joseph Proudhon Reader",
+  "author": "Pierre-Joseph Proudhon、Iain McKay (Editor)",
+  "date": "2022-11-22",
+  "rating": 4,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/4763464/"
+ },
+ {
   "title": "单行道",
   "author": "[德国] 瓦尔特·本雅明",
   "date": "2022-11-22",
@@ -1788,6 +3458,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/34868494/"
+ },
+ {
+  "title": "The Painting of Modern Life : Paris in the Art of Manet and His Followers",
+  "author": "T. J. Clark",
+  "date": "2022-11-16",
+  "rating": 3,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/4761033/"
  },
  {
   "title": "Natural Interests : The Contest over Environment in Modern France",
@@ -1810,6 +3490,26 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/1372465/"
  },
  {
+  "title": "Sources and Debates in English History, 1485-1714",
+  "author": "Newton Key、Robert Bucholz",
+  "date": "2022-11-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/3268012/"
+ },
+ {
+  "title": "A History of Modern France : Volume 2: 1799-1871 From the First Empire to the Second Empire",
+  "author": "Penguin Pelican",
+  "date": "2022-11-11",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/26220652/"
+ },
+ {
   "title": "London and the Restoration, 1659-1683",
   "author": "Gary S. De Krey",
   "date": "2022-11-10",
@@ -1830,6 +3530,26 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/2541082/"
  },
  {
+  "title": "Napoleonic Code",
+  "author": "Russell, Jesse; Cohn, Ronald;",
+  "date": "2022-11-04",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/18175181/"
+ },
+ {
+  "title": "The Post-Revolutionary Self : Politics and Psyche in France, 1750-1850",
+  "author": "Jan Goldstein",
+  "date": "2022-11-01",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/4007050/"
+ },
+ {
   "title": "The Red and the Black : A Chronicle of the Nineteenth Century",
   "author": "Stendhal",
   "date": "2022-11-01",
@@ -1840,8 +3560,18 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/1458456/"
  },
  {
+  "title": "Censorship and the Control of Print in England and France, 1600-1910",
+  "author": "Robin Myers、Michael Harris",
+  "date": "2022-10-24",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/17847688/"
+ },
+ {
   "title": "University of Chicago Readings in Western Civilization, Volume 8 : Nineteenth-Century Europe: Liberalism and its Critics",
-  "author": "Boyer, John W.",
+  "author": "Boyer, John W./ Kirshner, Julius",
   "date": "2022-10-24",
   "rating": 5,
   "note": "马克思！",
@@ -1860,6 +3590,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/6126484/"
  },
  {
+  "title": "The Horrid Popish Plot",
+  "author": "Hinds, Peter",
+  "date": "2022-10-13",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/6335080/"
+ },
+ {
   "title": "The Stuart Age : England, 1603-1714",
   "author": "Barry Coward",
   "date": "2022-10-03",
@@ -1868,6 +3608,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/6080033/"
+ },
+ {
+  "title": "London : A Social and Cultural History, 1550-1750",
+  "author": "Robert O. Bucholz、Joseph P. Ward",
+  "date": "2022-10-02",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/12045398/"
  },
  {
   "title": "Early Modern England 1485-1714 : A Narrative History",
@@ -1910,6 +3660,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/26298832/"
  },
  {
+  "title": "The Greatest Benefit to Mankind : A Medical History of Humanity",
+  "author": "Roy Porter",
+  "date": "2022-09-14",
+  "rating": 5,
+  "note": "",
+  "favorite": true,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/1383465/"
+ },
+ {
   "title": "拉丁美洲被切开的血管",
   "author": "[乌拉圭] 爱德华多·加莱亚诺",
   "date": "2022-09-14",
@@ -1940,6 +3700,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/30226265/"
  },
  {
+  "title": "事实即颠覆 : 无以名之的十年的政治写作",
+  "author": "[英] 蒂莫西·加顿艾什",
+  "date": "2022-08-31",
+  "rating": 2,
+  "note": "",
+  "favorite": false,
+  "hasNote": false,
+  "douban": "https://book.douban.com/subject/25927361/"
+ },
+ {
   "title": "布达佩斯往事 : 冷战时期一个东欧家庭的秘密档案",
   "author": "[美] 卡蒂·马顿",
   "date": "2022-08-25",
@@ -1968,1476 +3738,6 @@ window.BOOKS_DATA = [
   "favorite": false,
   "hasNote": true,
   "douban": "https://book.douban.com/subject/1914078/"
- },
- {
-  "title": "秋雨散文",
-  "author": "余秋雨",
-  "date": "2022-06-22",
-  "rating": 5,
-  "note": "好好看好好看好好看",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/1081979/"
- },
- {
-  "title": "For Whom the Bell Tolls",
-  "author": "Ernest Hemingway",
-  "date": "2022-06-18",
-  "rating": 5,
-  "note": "好多描绘战争的细节看的心寒呜呜",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/1700424/"
- },
- {
-  "title": "美国的智慧 : On the Wisdom of America",
-  "author": "林语堂",
-  "date": "2022-06-16",
-  "rating": 5,
-  "note": "读读这本书吧，也许会改变你对美国的看法",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/2117536/"
- },
- {
-  "title": "我将宇宙随身携带",
-  "author": "[葡]费尔南多·佩索阿",
-  "date": "2022-06-15",
-  "rating": 3,
-  "note": "挺佛系一人哈哈",
-  "favorite": false,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/35430137/"
- },
- {
-  "title": "巴黎圣母院",
-  "author": "[法] 雨果",
-  "date": "2022-06-15",
-  "rating": 5,
-  "note": "Sanctuary",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/25886226/"
- },
- {
-  "title": "A Room of One's Own : A Room of One's Own",
-  "author": "Virginia Woolf",
-  "date": "2022-06-14",
-  "rating": 5,
-  "note": "看看当今社会，我们真的进步了吗？",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/1379963/"
- },
- {
-  "title": "堤契诺之歌 : 散文、诗与画",
-  "author": "[德]赫尔曼·黑塞",
-  "date": "2022-06-13",
-  "rating": 3,
-  "note": "更像一个回忆录，没读懂",
-  "favorite": false,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/2165057/"
- },
- {
-  "title": "灯塔",
-  "author": "[法] 克里斯多夫·夏布特",
-  "date": "2022-06-12",
-  "rating": 5,
-  "note": "孤独 空虚 胆怯；自信 善心 勇气",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/26695174/"
- },
- {
-  "title": "苏东坡传",
-  "author": "林语堂",
-  "date": "2022-06-11",
-  "rating": 5,
-  "note": "名字只是记忆，可他留给我们的才万古不朽",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/26847644/"
- },
- {
-  "title": "The Wes Anderson Collection : The Grand Budapest Hotel",
-  "author": "Matt Zoller Seitz、Anne Washburn",
-  "date": "2022-06-11",
-  "rating": 5,
-  "note": "Old charming ruins",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/26284609/"
- },
- {
-  "title": "里昂的婚礼 : 佳作丛书第二辑",
-  "author": "茨威格",
-  "date": "2022-06-10",
-  "rating": 4,
-  "note": "他们的婚礼是死亡",
-  "favorite": false,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/3806575/"
- },
- {
-  "title": "月光小巷",
-  "author": "【奥】斯蒂芬·茨威格",
-  "date": "2022-06-10",
-  "rating": 4,
-  "note": "月色越美，越反衬着巷子的污秽",
-  "favorite": false,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/34785699/"
- },
- {
-  "title": "哈耶克文选",
-  "author": "[英] 弗里德里希·冯·哈耶克",
-  "date": "2022-06-10",
-  "rating": 5,
-  "note": "neoliberalism",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/26310888/"
- },
- {
-  "title": "象棋的故事",
-  "author": "茨威格(奥地利)",
-  "date": "2022-06-09",
-  "rating": 5,
-  "note": "象棋—欧洲文明的赌局！",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/1053246/"
- },
- {
-  "title": "月亮下去了",
-  "author": "[美] 约翰·斯坦贝克",
-  "date": "2022-06-09",
-  "rating": 5,
-  "note": "战争没有绝对的好与坏",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/30388867/"
- },
- {
-  "title": "To the Lighthouse",
-  "author": "Virginia Woolf",
-  "date": "2022-06-08",
-  "rating": 5,
-  "note": "意识流小说封神！",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/1778250/"
- },
- {
-  "title": "长安乱",
-  "author": "韩寒",
-  "date": "2022-05-12",
-  "rating": 5,
-  "note": "混乱是那些朝思暮想着天下大乱我是英雄的人造成的",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/1049219/"
- },
- {
-  "title": "他的国",
-  "author": "韩寒",
-  "date": "2022-05-07",
-  "rating": 5,
-  "note": "你能发光，你应该飞在我的前面",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/3394338/"
- },
- {
-  "title": "朱门",
-  "author": "林语堂",
-  "date": "2021-08-26",
-  "rating": 5,
-  "note": "很难想象这是一百年前的林语堂写出的观点，书中梳理的女性人物都拥有自己的主观，博雅，独立和思想。100年前的林语堂在书中提到的许多社会问题，如“中国学校给孩子的负担太重了，简直变成全国性损害健康的项目”放在现代社会似乎也非常应景。书的封面提到这是个“童话”故事，不错，战乱时代下的动荡更能体现书中男主和女主童话版的爱情故事。强推",
-  "favorite": true,
-  "hasNote": true,
-  "douban": "https://book.douban.com/subject/1874389/"
- },
- {
-  "title": "我曾侍候过英国国王",
-  "author": "[捷克]博胡米尔·赫拉巴尔",
-  "date": "2026-05-10",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/30334633/"
- },
- {
-  "title": "Toward the Critique of Violence : A Critical Edition",
-  "author": "Walter Benjamin、Peter Fenves (ed.)、Julia Ng (ed.)、[德国] 瓦尔特·本雅明",
-  "date": "2026-04-06",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35271702/"
- },
- {
-  "title": "疯癫与文明 : 理性时代的疯癫史（修订译本）",
-  "author": "[法] 米歇尔·福柯",
-  "date": "2025-12-23",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/37077714/"
- },
- {
-  "title": "‘The “Scandal” of Marxism’ and Other Writings on Politics : Essays and Interviews, Volume 2",
-  "author": "Roland Barthes",
-  "date": "2025-12-21",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/36969225/"
- },
- {
-  "title": "形而上学导论",
-  "author": "海德格尔",
-  "date": "2025-12-11",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1439792/"
- },
- {
-  "title": "浮士德博士",
-  "author": "[德] 托马斯·曼",
-  "date": "2025-12-10",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/10473352/"
- },
- {
-  "title": "On Civil Disobedience : 论公民的不服从",
-  "author": "Henry David Thoreau、Hannah Arendt",
-  "date": "2025-12-06",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/37244199/"
- },
- {
-  "title": "Critique of Judgment",
-  "author": "Immanuel Kant、Werner S. Pluhar、Werner S. Pluhar",
-  "date": "2025-11-27",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1470092/"
- },
- {
-  "title": "存在与虚无",
-  "author": "让·保罗·萨特",
-  "date": "2025-11-06",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26107897/"
- },
- {
-  "title": "上帝掷骰子吗 : 量子物理史话",
-  "author": "曹天元",
-  "date": "2025-11-06",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1467022/"
- },
- {
-  "title": "Discourses",
-  "author": "Machiavelli",
-  "date": "2025-11-06",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2561850/"
- },
- {
-  "title": "Middlemarch",
-  "author": "George Eliot",
-  "date": "2025-11-06",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1499030/"
- },
- {
-  "title": "太白金星有点烦",
-  "author": "马伯庸",
-  "date": "2025-11-06",
-  "rating": 2,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/36328704/"
- },
- {
-  "title": "故事新编",
-  "author": "鲁迅",
-  "date": "2025-11-05",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2046909/"
- },
- {
-  "title": "食南之徒",
-  "author": "马伯庸",
-  "date": "2025-10-17",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/36710597/"
- },
- {
-  "title": "撒旦探戈",
-  "author": "克拉斯诺霍尔卡伊·拉斯洛",
-  "date": "2025-10-12",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26394865/"
- },
- {
-  "title": "带上她的眼睛 : 刘慈欣科幻短篇小说集Ⅰ",
-  "author": "刘慈欣",
-  "date": "2025-07-21",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26423329/"
- },
- {
-  "title": "Fear and Trembling and The Sickness Unto Death",
-  "author": "Søren Kierkegaard",
-  "date": "2025-07-12",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/20486053/"
- },
- {
-  "title": "灵隐",
-  "author": "葛亮",
-  "date": "2025-07-12",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/36982815/"
- },
- {
-  "title": "金阁寺",
-  "author": "[日] 三岛由纪夫",
-  "date": "2025-05-11",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/3391248/"
- },
- {
-  "title": "五号屠场",
-  "author": "[美] 库尔特·冯内古特",
-  "date": "2025-05-11",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35815592/"
- },
- {
-  "title": "清洁女工手册",
-  "author": "[美]露西亚·伯林",
-  "date": "2025-05-11",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35519947/"
- },
- {
-  "title": "夏洛的网",
-  "author": "E·B·怀特",
-  "date": "2025-05-11",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26278316/"
- },
- {
-  "title": "时代的精神状况",
-  "author": "[德] 卡尔·雅斯贝斯",
-  "date": "2025-05-11",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/23774527/"
- },
- {
-  "title": "闪灵",
-  "author": "[美] 斯蒂芬·金",
-  "date": "2025-05-11",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/27063784/"
- },
- {
-  "title": "寻羊冒险记",
-  "author": "[日] 村上春树",
-  "date": "2025-05-11",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/36531287/"
- },
- {
-  "title": "Language, Truth and Logic",
-  "author": "A.J. Ayer",
-  "date": "2025-03-21",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/4132457/"
- },
- {
-  "title": "飞毡",
-  "author": "西西",
-  "date": "2024-12-25",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35660133/"
- },
- {
-  "title": "一生里的某一刻",
-  "author": "张春",
-  "date": "2024-12-22",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26272073/"
- },
- {
-  "title": "带一本书去巴黎",
-  "author": "林达",
-  "date": "2024-11-30",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1001885/"
- },
- {
-  "title": "Educated : A Memoir",
-  "author": "Tara Westover",
-  "date": "2024-11-26",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/30175475/"
- },
- {
-  "title": "美国的反智传统",
-  "author": "[美]理查德·霍夫施塔特",
-  "date": "2024-11-20",
-  "rating": 2,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35546491/"
- },
- {
-  "title": "寒夜",
-  "author": "巴金",
-  "date": "2024-11-20",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35097085/"
- },
- {
-  "title": "乡村教师 : 刘慈欣科幻自选集",
-  "author": "刘慈欣",
-  "date": "2024-11-20",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/10767124/"
- },
- {
-  "title": "Across the River and into the Trees",
-  "author": "Hemingway, Ernest",
-  "date": "2024-10-24",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1573999/"
- },
- {
-  "title": "存在与时间 : 中文修订第2版",
-  "author": "[德]马丁·海德格尔",
-  "date": "2024-10-08",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26913521/"
- },
- {
-  "title": "声誉 : 我有关声誉、财富和权势的简单思索",
-  "author": "唐诺",
-  "date": "2024-10-08",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35058696/"
- },
- {
-  "title": "安静·肥满",
-  "author": "卢慧心",
-  "date": "2024-10-08",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/37030133/"
- },
- {
-  "title": "给青年的十二封信",
-  "author": "朱光潜",
-  "date": "2024-09-27",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26838444/"
- },
- {
-  "title": "天鹅旅馆",
-  "author": "张悦然",
-  "date": "2024-09-26",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/36977541/"
- },
- {
-  "title": "纽约三部曲",
-  "author": "[美] 保罗·奥斯特",
-  "date": "2024-07-31",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/30397714/"
- },
- {
-  "title": "边城",
-  "author": "沈从文、黄永玉 卓雅 插图.",
-  "date": "2024-07-29",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1057244/"
- },
- {
-  "title": "夜间故事 : 苏童自选短篇小说集",
-  "author": "苏童",
-  "date": "2024-06-23",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/30297183/"
- },
- {
-  "title": "斯泰尔斯庄园奇案 : 阿加莎·克里斯蒂作品01",
-  "author": "(英)阿加莎·克里斯蒂、[英] 阿加莎·克里斯蒂",
-  "date": "2024-06-23",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/21692860/"
- },
- {
-  "title": "易碎品",
-  "author": "何袜皮",
-  "date": "2024-06-23",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/36495365/"
- },
- {
-  "title": "不要温顺地走进那个良宵 : 狄兰·托马斯诗选",
-  "author": "[英] 狄兰·托马斯",
-  "date": "2024-03-15",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26352279/"
- },
- {
-  "title": "The River Between",
-  "author": "Ngugi wa Thiong'o",
-  "date": "2024-03-10",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26641663/"
- },
- {
-  "title": "Steep Trails",
-  "author": "Muir, John",
-  "date": "2024-01-29",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/14312365/"
- },
- {
-  "title": "Occupying Power : Sex Workers and Servicemen in Postwar Japan",
-  "author": "Sarah Kovner",
-  "date": "2024-01-25",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/19921408/"
- },
- {
-  "title": "Desert Solitaire",
-  "author": "Edward Abbey",
-  "date": "2024-01-21",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2789319/"
- },
- {
-  "title": "I Wandered Lonely as a Cloud : Classic Poetry for Modern Children)",
-  "author": "William Wordsworth",
-  "date": "2024-01-21",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2376712/"
- },
- {
-  "title": "The Grasmere Journals",
-  "author": "Dorothy Wordsworth",
-  "date": "2024-01-21",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/27064550/"
- },
- {
-  "title": "To Rise in Darkness",
-  "author": "Gould, Jeffrey L.",
-  "date": "2023-12-01",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/4393631/"
- },
- {
-  "title": "Globalization and Cuba-U.S. conflict",
-  "author": "Graciela Chailloux",
-  "date": "2023-12-01",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/3142425/"
- },
- {
-  "title": "Paradiso",
-  "author": "Dante Alighieri",
-  "date": "2023-11-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1118766/"
- },
- {
-  "title": "Time, Labor, and Social Domination : A Reinterpretation of Marx's Critical Theory",
-  "author": "Moishe Postone",
-  "date": "2023-11-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2896222/"
- },
- {
-  "title": "Biography of Mahommah Gardo Baquaqua",
-  "author": "",
-  "date": "2023-11-03",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/32684900/"
- },
- {
-  "title": "Myths of Harmony",
-  "author": "Lasso, Marixa",
-  "date": "2023-11-03",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2425053/"
- },
- {
-  "title": "Subverting Colonial Authority",
-  "author": "Serulnikov, Sergio",
-  "date": "2023-11-03",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/12448312/"
- },
- {
-  "title": "The Colonial Heritage of Latin America",
-  "author": "Stein, Stanley J.",
-  "date": "2023-11-03",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2440623/"
- },
- {
-  "title": "Puerto Rico's Revolt for Independence El Grito De Lares",
-  "author": "Wagenheim, Olga Jimenez de",
-  "date": "2023-11-03",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/17600517/"
- },
- {
-  "title": "How Europe Underdeveloped Africa",
-  "author": "Walter Rodney",
-  "date": "2023-10-18",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1738681/"
- },
- {
-  "title": "时间的秩序",
-  "author": "[意] 卡洛·罗韦利",
-  "date": "2023-09-27",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/33424487/"
- },
- {
-  "title": "罗生门 : 芥川龙之介短篇小说选",
-  "author": "[日] 芥川龙之介",
-  "date": "2023-09-09",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26627837/"
- },
- {
-  "title": "University of Chicago Readings in Western Civilization, Volume 9 : Twentieth-Century Europe",
-  "author": "Boyer, John W.",
-  "date": "2023-08-26",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2443149/"
- },
- {
-  "title": "Far from Shore",
-  "author": "Major, Kevin",
-  "date": "2023-07-03",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/7092328/"
- },
- {
-  "title": "Book of Rhymes : The Poetics of Hip Hop",
-  "author": "Adam Bradley",
-  "date": "2023-07-01",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/3681708/"
- },
- {
-  "title": "发达资本主义时代的抒情诗人",
-  "author": "(德) 本雅明",
-  "date": "2023-06-29",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/25935957/"
- },
- {
-  "title": "三体2 : 黑暗森林",
-  "author": "刘慈欣",
-  "date": "2023-06-24",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26427703/"
- },
- {
-  "title": "台北人",
-  "author": "白先勇",
-  "date": "2023-06-22",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/5337248/"
- },
- {
-  "title": "Modern Italy : A Very Short Introduction",
-  "author": "Anna Cento Bull",
-  "date": "2023-06-02",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26870699/"
- },
- {
-  "title": "A History of Contemporary Italy : Society and Politics, 1943-1988",
-  "author": "Ginsborg, Paul",
-  "date": "2023-06-02",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2454250/"
- },
- {
-  "title": "Garlic and Oil : Food and Politics in Italy",
-  "author": "Carol F. Helstosky",
-  "date": "2023-05-19",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2905050/"
- },
- {
-  "title": "Pizza : A Global History",
-  "author": "Carol F. Helstosky",
-  "date": "2023-05-19",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/3312041/"
- },
- {
-  "title": "Italy",
-  "author": "Di Scala, Spencer M.",
-  "date": "2023-05-11",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2450926/"
- },
- {
-  "title": "Renewing Italian Socialism : Nenni to Craxi",
-  "author": "Spencer M. Di Scala",
-  "date": "2023-05-11",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/11740700/"
- },
- {
-  "title": "Ordinary Violence in Mussolini's Italy",
-  "author": "Ebner, Michael R.",
-  "date": "2023-05-11",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/12043201/"
- },
- {
-  "title": "Fascist Spectacle : The Aesthetics of Power in Mussolini's Italy (Studies on the History of Society and Culture)",
-  "author": "Simonetta Falasca-Zamponi",
-  "date": "2023-05-11",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2452891/"
- },
- {
-  "title": "卫斯理全集",
-  "author": "倪匡",
-  "date": "2023-04-16",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/3431718/"
- },
- {
-  "title": "Aus Goethes Italienischer Reise, Sketches of Travel in Italy ..",
-  "author": "von Goethe, Johann Wolfgang",
-  "date": "2023-04-10",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/14605048/"
- },
- {
-  "title": "Canti : The Poems of Leopardi",
-  "author": "Giacomo Leopardi",
-  "date": "2023-04-10",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/6715995/"
- },
- {
-  "title": "Where the Birds Never Sing : The True Story of the 92nd Signal Battalion and the Liberation of Dachau",
-  "author": "Sacco, Jack",
-  "date": "2023-03-30",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2945214/"
- },
- {
-  "title": "If This Is a Man. Remembering Auschwitz. 3-in-1 Volume : Survival in Auschwitz; the Reawakening; Moments of Reprieve",
-  "author": "Primo Levi",
-  "date": "2023-03-30",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/3328509/"
- },
- {
-  "title": "The Lesser Evil : The Diaries of Victor Klemperer 1945-1959",
-  "author": "Victor Klemperer",
-  "date": "2023-03-30",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35565281/"
- },
- {
-  "title": "From Hitler to Codreanu : The Ideology of Fascist Leaders",
-  "author": "Carlos Manuel Martins",
-  "date": "2023-03-28",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35246597/"
- },
- {
-  "title": "British Union of Fascists",
-  "author": "Miller, Frederic P.; Vandome, Agnes F.; McBrewster, John",
-  "date": "2023-03-28",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/19066599/"
- },
- {
-  "title": "Goebbels : A Biography",
-  "author": "Peter Longerich",
-  "date": "2023-03-28",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26053868/"
- },
- {
-  "title": "What We Demand from France",
-  "author": "Treitschke, Heinrich Von",
-  "date": "2023-03-28",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/5738186/"
- },
- {
-  "title": "钢铁风暴",
-  "author": "[德国] 恩斯特·荣格尔",
-  "date": "2023-03-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/35228046/"
- },
- {
-  "title": "在大理石悬崖上",
-  "author": "恩斯特·容格尔",
-  "date": "2023-03-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/30260000/"
- },
- {
-  "title": "Richard Coudenhove-Kalergi : Umstrittener Visionär Europas",
-  "author": "Vanessa Conze",
-  "date": "2023-03-28",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26814520/"
- },
- {
-  "title": "纽伦堡之旅 : ·德国浪漫派最后一位骑士 ·倾慕东方，隐居乡野，歌吟大自然。 ·二战",
-  "author": "黑塞",
-  "date": "2023-03-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/30168654/"
- },
- {
-  "title": "大众的反叛",
-  "author": "奥尔特加•加塞特",
-  "date": "2023-03-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/34997235/"
- },
- {
-  "title": "Paul Valery : An Anthology",
-  "author": "Paul Valéry",
-  "date": "2023-03-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/4032378/"
- },
- {
-  "title": "文明及其不满",
-  "author": "[奥] 西格蒙德·弗洛伊德",
-  "date": "2023-03-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/34816984/"
- },
- {
-  "title": "Hanns Eisler Political Musician",
-  "author": "Albrecht Betz",
-  "date": "2023-03-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/4151932/"
- },
- {
-  "title": "Weimar Constitution",
-  "author": "Russell, Jesse; Cohn, Ronald;",
-  "date": "2023-03-28",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/20191720/"
- },
- {
-  "title": "The New Architecture and The Bauhaus",
-  "author": "Walter Gropius",
-  "date": "2023-03-28",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1790546/"
- },
- {
-  "title": "Wrangell",
-  "author": "Demerjian, Bonnie",
-  "date": "2023-03-27",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/12308250/"
- },
- {
-  "title": "The Communist Manifesto / The April Theses",
-  "author": "[苏联] 列宁、[德国] 弗里德里希·恩格斯、[德] 卡尔·马克思",
-  "date": "2023-03-27",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/32797856/"
- },
- {
-  "title": "Philipp Scheidemann : Gedachtnis Und Erinnerung",
-  "author": "Christian Gellinek",
-  "date": "2023-03-27",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/4322168/"
- },
- {
-  "title": "Social Darwinism in American Thought",
-  "author": "Richard Hofstadter",
-  "date": "2023-03-27",
-  "rating": null,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2442928/"
- },
- {
-  "title": "Anarchism : A Collection of Revolutionary Writings",
-  "author": "Peter Kropotkin",
-  "date": "2023-03-27",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2131907/"
- },
- {
-  "title": "梦的解析 : 揭开人类心灵的奥秘",
-  "author": "[奥地利] 弗洛伊德",
-  "date": "2023-03-27",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1201821/"
- },
- {
-  "title": "显微镜下的大明",
-  "author": "马伯庸",
-  "date": "2023-03-06",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/30414743/"
- },
- {
-  "title": "长安十二时辰 下",
-  "author": "马伯庸",
-  "date": "2023-03-06",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26899538/"
- },
- {
-  "title": "长安十二时辰 上",
-  "author": "马伯庸",
-  "date": "2023-03-06",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26899537/"
- },
- {
-  "title": "唐人街",
-  "author": "林语堂",
-  "date": "2023-02-26",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1195690/"
- },
- {
-  "title": "The Antichrist",
-  "author": "Friedrich Nietzsche",
-  "date": "2023-02-20",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/3534596/"
- },
- {
-  "title": "The Will to Power",
-  "author": "[德国] 弗里德里希·尼采",
-  "date": "2023-02-20",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1753214/"
- },
- {
-  "title": "On the Genealogy of Morals/Ecce Homo",
-  "author": "Friedrich Nietzsche",
-  "date": "2023-02-20",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1382871/"
- },
- {
-  "title": "Geneva Protocol",
-  "author": "Russell, Jesse; Cohn, Ronald;",
-  "date": "2023-01-22",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/20218284/"
- },
- {
-  "title": "西游记",
-  "author": "吴承恩",
-  "date": "2022-12-26",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1061803/"
- },
- {
-  "title": "活着",
-  "author": "余华",
-  "date": "2022-12-26",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/5350303/"
- },
- {
-  "title": "三国演义",
-  "author": "罗贯中",
-  "date": "2022-12-26",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1483894/"
- },
- {
-  "title": "Divided Houses : Religion and Gender in Modern France",
-  "author": "Caroline Ford",
-  "date": "2022-12-15",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/2424390/"
- },
- {
-  "title": "Creating the Nation in Provincial France : religion and political identity in Brittany",
-  "author": "Caroline Ford",
-  "date": "2022-12-15",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/25903710/"
- },
- {
-  "title": "Property Is Theft! : A Pierre-Joseph Proudhon Reader",
-  "author": "Pierre-Joseph Proudhon、Iain McKay (Editor)",
-  "date": "2022-11-22",
-  "rating": 4,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/4763464/"
- },
- {
-  "title": "The Painting of Modern Life : Paris in the Art of Manet and His Followers",
-  "author": "T. J. Clark",
-  "date": "2022-11-16",
-  "rating": 3,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/4761033/"
- },
- {
-  "title": "Sources and Debates in English History, 1485-1714",
-  "author": "Newton Key、Robert Bucholz",
-  "date": "2022-11-11",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/3268012/"
- },
- {
-  "title": "A History of Modern France : Volume 2: 1799-1871 From the First Empire to the Second Empire",
-  "author": "Penguin Pelican",
-  "date": "2022-11-11",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/26220652/"
- },
- {
-  "title": "Napoleonic Code",
-  "author": "Russell, Jesse; Cohn, Ronald;",
-  "date": "2022-11-04",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/18175181/"
- },
- {
-  "title": "The Post-Revolutionary Self : Politics and Psyche in France, 1750-1850",
-  "author": "Jan Goldstein",
-  "date": "2022-11-01",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/4007050/"
- },
- {
-  "title": "Censorship and the Control of Print in England and France, 1600-1910",
-  "author": "Robin Myers、Michael Harris",
-  "date": "2022-10-24",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/17847688/"
- },
- {
-  "title": "The Horrid Popish Plot",
-  "author": "Hinds, Peter",
-  "date": "2022-10-13",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/6335080/"
- },
- {
-  "title": "London : A Social and Cultural History, 1550-1750",
-  "author": "Robert O. Bucholz、Joseph P. Ward",
-  "date": "2022-10-02",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/12045398/"
- },
- {
-  "title": "The Greatest Benefit to Mankind : A Medical History of Humanity",
-  "author": "Roy Porter",
-  "date": "2022-09-14",
-  "rating": 5,
-  "note": "",
-  "favorite": true,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/1383465/"
- },
- {
-  "title": "事实即颠覆 : 无以名之的十年的政治写作",
-  "author": "[英] 蒂莫西·加顿艾什",
-  "date": "2022-08-31",
-  "rating": 2,
-  "note": "",
-  "favorite": false,
-  "hasNote": false,
-  "douban": "https://book.douban.com/subject/25927361/"
  },
  {
   "title": "脆弱的崛起 : 大战略与德意志帝国的命运（修订本）",
@@ -3530,6 +3830,26 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/35601750/"
  },
  {
+  "title": "秋雨散文",
+  "author": "余秋雨",
+  "date": "2022-06-22",
+  "rating": 5,
+  "note": "好好看好好看好好看",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1081979/"
+ },
+ {
+  "title": "For Whom the Bell Tolls",
+  "author": "Ernest Hemingway",
+  "date": "2022-06-18",
+  "rating": 5,
+  "note": "好多描绘战争的细节看的心寒呜呜",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1700424/"
+ },
+ {
   "title": "在轮下",
   "author": "[德] 赫尔曼·黑塞",
   "date": "2022-06-17",
@@ -3538,6 +3858,16 @@ window.BOOKS_DATA = [
   "favorite": false,
   "hasNote": false,
   "douban": "https://book.douban.com/subject/2165084/"
+ },
+ {
+  "title": "美国的智慧 : On the Wisdom of America",
+  "author": "林语堂",
+  "date": "2022-06-16",
+  "rating": 5,
+  "note": "读读这本书吧，也许会改变你对美国的看法",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/2117536/"
  },
  {
   "title": "赖柏英",
@@ -3550,6 +3880,86 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/26988104/"
  },
  {
+  "title": "我将宇宙随身携带",
+  "author": "[葡]费尔南多·佩索阿",
+  "date": "2022-06-15",
+  "rating": 3,
+  "note": "挺佛系一人哈哈",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/35430137/"
+ },
+ {
+  "title": "巴黎圣母院",
+  "author": "[法] 雨果",
+  "date": "2022-06-15",
+  "rating": 5,
+  "note": "Sanctuary",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/25886226/"
+ },
+ {
+  "title": "A Room of One's Own : A Room of One's Own",
+  "author": "Virginia Woolf",
+  "date": "2022-06-14",
+  "rating": 5,
+  "note": "看看当今社会，我们真的进步了吗？",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1379963/"
+ },
+ {
+  "title": "堤契诺之歌 : 散文、诗与画",
+  "author": "[德]赫尔曼·黑塞",
+  "date": "2022-06-13",
+  "rating": 3,
+  "note": "更像一个回忆录，没读懂",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/2165057/"
+ },
+ {
+  "title": "灯塔",
+  "author": "[法] 克里斯多夫·夏布特",
+  "date": "2022-06-12",
+  "rating": 5,
+  "note": "孤独 空虚 胆怯；自信 善心 勇气",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26695174/"
+ },
+ {
+  "title": "苏东坡传",
+  "author": "林语堂",
+  "date": "2022-06-11",
+  "rating": 5,
+  "note": "名字只是记忆，可他留给我们的才万古不朽",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26847644/"
+ },
+ {
+  "title": "The Wes Anderson Collection : The Grand Budapest Hotel",
+  "author": "Matt Zoller Seitz、Anne Washburn",
+  "date": "2022-06-11",
+  "rating": 5,
+  "note": "Old charming ruins",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26284609/"
+ },
+ {
+  "title": "里昂的婚礼 : 佳作丛书第二辑",
+  "author": "茨威格",
+  "date": "2022-06-10",
+  "rating": 4,
+  "note": "他们的婚礼是死亡",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/3806575/"
+ },
+ {
   "title": "看不见的收藏",
   "author": "[奥] 茨威格 著、[德] 埃达·斯基伯 绘、[奥地利] 斯蒂芬·茨威格",
   "date": "2022-06-10",
@@ -3560,6 +3970,36 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/30204308/"
  },
  {
+  "title": "月光小巷",
+  "author": "【奥】斯蒂芬·茨威格",
+  "date": "2022-06-10",
+  "rating": 4,
+  "note": "月色越美，越反衬着巷子的污秽",
+  "favorite": false,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/34785699/"
+ },
+ {
+  "title": "哈耶克文选",
+  "author": "[英] 弗里德里希·冯·哈耶克",
+  "date": "2022-06-10",
+  "rating": 5,
+  "note": "neoliberalism",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/26310888/"
+ },
+ {
+  "title": "象棋的故事",
+  "author": "茨威格(奥地利)",
+  "date": "2022-06-09",
+  "rating": 5,
+  "note": "象棋—欧洲文明的赌局！",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1053246/"
+ },
+ {
   "title": "格兰特船长的儿女",
   "author": "[法] 儒勒·凡尔纳(Jules Verne)",
   "date": "2022-06-09",
@@ -3568,6 +4008,26 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": false,
   "douban": "https://book.douban.com/subject/1204488/"
+ },
+ {
+  "title": "月亮下去了",
+  "author": "[美] 约翰·斯坦贝克",
+  "date": "2022-06-09",
+  "rating": 5,
+  "note": "战争没有绝对的好与坏",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/30388867/"
+ },
+ {
+  "title": "To the Lighthouse",
+  "author": "Virginia Woolf",
+  "date": "2022-06-08",
+  "rating": 5,
+  "note": "意识流小说封神！",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1778250/"
  },
  {
   "title": "一座城池",
@@ -3590,6 +4050,16 @@ window.BOOKS_DATA = [
   "douban": "https://book.douban.com/subject/26908211/"
  },
  {
+  "title": "长安乱",
+  "author": "韩寒",
+  "date": "2022-05-12",
+  "rating": 5,
+  "note": "混乱是那些朝思暮想着天下大乱我是英雄的人造成的",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1049219/"
+ },
+ {
   "title": "可爱的洪水猛兽",
   "author": "韩寒",
   "date": "2022-05-11",
@@ -3598,6 +4068,16 @@ window.BOOKS_DATA = [
   "favorite": false,
   "hasNote": false,
   "douban": "https://book.douban.com/subject/3860856/"
+ },
+ {
+  "title": "他的国",
+  "author": "韩寒",
+  "date": "2022-05-07",
+  "rating": 5,
+  "note": "你能发光，你应该飞在我的前面",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/3394338/"
  },
  {
   "title": "独自之旅",
@@ -3681,7 +4161,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "浮生六记",
-  "author": "（清）沈复",
+  "author": "(清)沈复",
   "date": "2022-02-17",
   "rating": null,
   "note": "",
@@ -3698,6 +4178,16 @@ window.BOOKS_DATA = [
   "favorite": true,
   "hasNote": false,
   "douban": "https://book.douban.com/subject/12379488/"
+ },
+ {
+  "title": "朱门",
+  "author": "林语堂",
+  "date": "2021-08-26",
+  "rating": 5,
+  "note": "很难想象这是一百年前的林语堂写出的观点，书中梳理的女性人物都拥有自己的主观，博雅，独立和思想。100年前的林语堂在书中提到的许多社会问题，如“中国学校给孩子的负担太重了，简直变成全国性损害健康的项目”放在现代社会似乎也非常应景。书的封面提到这是个“童话”故事，不错，战乱时代下的动荡更能体现书中男主和女主童话版的爱情故事。强推",
+  "favorite": true,
+  "hasNote": true,
+  "douban": "https://book.douban.com/subject/1874389/"
  },
  {
   "title": "动物农场",
@@ -3731,7 +4221,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "巨人的陨落 : 世纪三部曲",
-  "author": "[英] 肯·福莱特",
+  "author": "[英]肯·福莱特",
   "date": "2021-08-20",
   "rating": 4,
   "note": "",
@@ -3751,7 +4241,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "红与黑",
-  "author": "斯丹达尔",
+  "author": "[法]斯丹达尔",
   "date": "2021-08-20",
   "rating": 4,
   "note": "",
@@ -3791,7 +4281,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "欧·亨利短篇小说选",
-  "author": "[美] 欧·亨利(O’Henry)",
+  "author": "欧·亨利",
   "date": "2021-08-20",
   "rating": 3,
   "note": "",
@@ -4001,7 +4491,7 @@ window.BOOKS_DATA = [
  },
  {
   "title": "飘",
-  "author": "[美国] 玛格丽特·米切尔",
+  "author": "[美] 玛格丽特·米切尔",
   "date": "2021-08-20",
   "rating": null,
   "note": "",
